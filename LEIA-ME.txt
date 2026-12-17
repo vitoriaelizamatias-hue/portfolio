@@ -1,0 +1,6 @@
+Portfólio - Vitória Eliza Leonez
+
+Para publicar no GitHub Pages:
+1. Crie um repositório público chamado SEU-USUARIO.github.io
+2. Envie index.html e as pastas ferramentas e projetos (mantenha juntos)
+3. Settings > Pages > Deploy from a branch > main > / (root) > Save

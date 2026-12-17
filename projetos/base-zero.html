@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento Base Zero · Projeto de Vitória Eliza Leonez</title>
+<meta name="claude:search" content="Estudo de caso com dados simulados: simulador de pacotes de decisão do orçamento base zero com teto ajustável, comparação com o orçamento tradicional, ciclo, modelo de ficha e lições de cases públicos como AB InBev e Kraft Heinz.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fc3d1);--surf:light-dark(#ffffff,#0e2a37);--line:light-dark(#c4e0ea,#24495a);--grid:light-dark(#e6f1f5,#1a3a48);--blue:#2f6bff;--orc:light-dark(#8aa3ae,#5d7c89);--c1:light-dark(#2f6bff,#5b8cff);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--bad:#dc3c3d;--good:light-dark(#008a17,#0aac23);--warn:#fbb315;--r1:8px;--r2:12px;--r3:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:5;padding:12px clamp(10px,3vw,24px) 0}
+.top div{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(6,34,46,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#dff1f7}
+.top a{text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.top span{margin-left:auto;font-size:14px;color:#9fc3d1;padding-right:12px}
+@media(max-width:520px){.top span{display:none}}
+.hero{padding:clamp(36px,6vw,72px) 0 28px}
+.kick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.kick b{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--blue);color:#fff}
+.kick i{font-style:normal;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.hero h1{font-size:clamp(34px,5.4vw,60px);max-width:20ch;letter-spacing:-.02em}
+.hero p{font-size:18px;color:var(--soft);max-width:64ch;margin:18px 0 0}
+.case{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:clamp(36px,5vw,56px)}
+@media(max-width:960px){.case{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.case{grid-template-columns:minmax(0,1fr)}}
+.case div{background:var(--surf);border:1px solid var(--line);border-radius:var(--r2);padding:20px}
+.case h3{font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.case h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.case p{margin:0;font-size:15px;color:var(--soft)}
+.sec{padding-bottom:clamp(44px,6vw,72px)}
+.shead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
+.shead span{font:700 14px Inter,sans-serif;color:#fff;background:var(--blue);border-radius:999px;padding:3px 11px}
+.shead h2{font-size:clamp(24px,3vw,32px)}
+.lead{color:var(--soft);max-width:68ch;margin:0 0 18px}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:var(--r3);padding:clamp(16px,3vw,24px);box-shadow:0 24px 48px -32px rgba(6,34,46,.35)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r2);padding:18px}
+.card h3{font-size:18px;margin-bottom:8px}.card p{margin:0;color:var(--soft);font-size:15px}.card p+p{margin-top:8px}
+.card ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:15px}.card li+li{margin-top:4px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-bottom:16px}
+.filters label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap}
+select,input[type=search],input[type=text],input[type=number]{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r1);padding:0 12px;min-height:44px}
+input[type=range]{accent-color:var(--blue);min-height:44px;width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg);flex-wrap:wrap}
+.seg button,.tabs button{font:600 14px Inter,sans-serif;color:var(--soft);background:none;border:0;border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true],.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);min-height:44px}
+.btn{font:600 14px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px}
+.kpi span{font-size:13px;color:var(--soft);font-weight:600}
+.kpi b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:13px;font-weight:600;display:block;margin-top:4px;color:var(--soft)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px 2px 8px;white-space:nowrap}
+.chip.g{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.chip.w{background:color-mix(in srgb,var(--warn) 24%,transparent);color:light-dark(#8a5d00,#fbb315)}
+.chip.b{background:color-mix(in srgb,var(--bad) 16%,transparent);color:light-dark(#b02a2b,#ff7b7c)}
+.chip.n{background:var(--grid);color:var(--soft)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{font-size:12.5px;color:var(--soft);font-weight:700}
+td.l,th.l{text-align:left}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font:12px Inter,sans-serif;fill:var(--soft)}
+.chart .ax{stroke:var(--grid);stroke-width:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin:0 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cap{font-size:13px;color:var(--soft);margin:8px 0 0}
+.tip{position:fixed;left:0;top:0;z-index:20;pointer-events:none;opacity:0;background:var(--ink);color:var(--bg);border-radius:var(--r1);padding:8px 11px;font-size:13px;line-height:1.45;max-width:260px;transition:opacity .12s}
+.tip b{font-weight:700}
+.note{border-left:4px solid var(--blue);background:var(--surf);border-radius:0 var(--r2) var(--r2) 0;padding:14px 18px;color:var(--soft);font-size:15px;margin:0 0 18px}
+.note b{color:var(--ink)}
+.cmt{background:var(--bg);border:1px dashed var(--line);border-radius:var(--r2);padding:14px 16px;font-size:15px;margin-top:16px}
+.cmt h4{font-size:14px;color:var(--soft);margin-bottom:6px}
+.codebox{background:#0b1d26;color:#e6f1f5;border-radius:var(--r2);padding:16px 18px;position:relative}
+.codebox h3{font:600 14px Inter,sans-serif;color:#9fc3d1;margin-bottom:8px;padding-right:80px}
+.codebox pre{margin:0;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+.k{color:#7fa6ff}.s{color:#9fe0b4}.c{color:#6f98a8}.n{color:#ffcf7a}
+.cp{position:absolute;top:10px;right:10px;background:rgba(223,241,247,.1);color:#dff1f7;border:0;border-radius:8px;font:600 12px Inter,sans-serif;padding:0 10px;min-height:32px;cursor:pointer}
+.src{font-size:14px;color:var(--soft)}.src li{margin:4px 0}.src a{color:var(--ink);text-underline-offset:3px}
+details.acc{border:1px solid var(--line);border-radius:var(--r2);background:var(--surf);padding:0 16px}
+details.acc+details.acc{margin-top:8px}
+details.acc summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
+details.acc p{margin:0 0 14px;color:var(--soft);font-size:15px}
+footer{padding:28px 0 48px;color:var(--soft);font-size:14px}
+
+
+.pk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:960px){.pk{grid-template-columns:minmax(0,1fr)}}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--surf);border:1px solid var(--line);border-radius:var(--r2);padding:10px 14px;font:inherit;color:var(--ink);cursor:pointer;min-height:56px}
+.row+.row{margin-top:8px}
+.row b{display:block;font-size:15px}.row em{font-style:normal;font-size:13px;color:var(--soft)}
+.row.off{opacity:.62}.row.off b{text-decoration:line-through;text-decoration-thickness:1px}
+.row .v{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px;background:var(--grid)}
+.stack i{display:block;height:100%;min-width:2px}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tl{grid-template-columns:minmax(0,1fr)}}
+.tl li{background:var(--surf);border:1px solid var(--line);border-radius:var(--r2);padding:14px;position:relative}
+.tl li b{display:block;font:700 15px "Space Grotesk",sans-serif;margin-bottom:4px}
+.tl li span{font-size:12.5px;font-weight:700;color:var(--blue)}
+.tl li p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.cases{grid-template-columns:minmax(0,1fr)}}
+.cases .card .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-bottom:10px}
+.cases a{font-weight:600;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<nav class="top"><div><a href="../index.html#projetos" data-back>← Voltar ao portfólio</a><span>Projeto · Orçamento</span></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kick"><b>Estudo de caso</b><i>Planejamento · Orçamento Base Zero</i><i>Dados simulados</i></div>
+  <h1>Orçamento Base Zero: cada gasto precisa merecer o seu lugar</h1>
+  <p>No orçamento tradicional, o ponto de partida é o ano passado. No base zero, o ponto de partida é zero e cada gasto entra por um pacote de decisão que precisa se justificar. Aqui você monta o orçamento de uma área fictícia e vê o que fica de fora.</p>
+</div></header>
+<section class="wrap case">
+  <div><h3>Contexto</h3><p>Uma área administrativa fictícia pede R$ 3,8 milhões para o próximo ano. O ano anterior fechou em R$ 3,6 milhões e a regra de sempre seria corrigir pela inflação.</p></div>
+  <div><h3>Problema</h3><p>Reajustar o histórico leva ineficiências de um ano para o outro e trata igual o gasto essencial e o que ninguém lembra por que existe.</p></div>
+  <div><h3>Abordagem</h3><p>Dividir o orçamento em pacotes de decisão, classificar cada um por nível de necessidade e impacto, e financiar em ordem de prioridade até o teto definido.</p></div>
+  <div><h3>O que mostrou</h3><p>Com o teto no valor do ano anterior, o orçamento cabe sem cortar o essencial e ainda abre espaço para investir em automação, com corte de gastos de baixo impacto.</p></div>
+</section>
+
+<section class="wrap sec">
+  <div class="shead"><span>1</span><h2>Monte o orçamento por pacotes</h2></div>
+  <p class="lead">Mova o teto e veja quais pacotes são financiados. A ordem de prioridade é: essenciais primeiro, depois o maior impacto por real investido. Clique em um pacote para forçar a inclusão ou o corte.</p>
+  <div class="box">
+    <div class="filters" style="align-items:center">
+      <label style="flex:1;min-width:240px">Teto do orçamento: <b id="capv" style="color:var(--ink)"></b><input type="range" id="cap" min="2400" max="4000" step="10" value="3600"></label>
+      <button class="btn" id="rst">Voltar ao padrão</button>
+    </div>
+    <div class="kpis" id="kp"></div>
+    <div class="pk">
+      <div id="rows" role="list"></div>
+      <div>
+        <h3 style="font-size:17px;margin-bottom:8px">Como o orçamento ficou</h3>
+        <div class="stack" id="stk" aria-hidden="true"></div>
+        <div class="legend" style="margin-top:10px"><span><i style="background:var(--c1)"></i>Essencial</span><span><i style="background:var(--c3)"></i>Necessário</span><span><i style="background:var(--c2)"></i>Desejável ou novo</span><span><i style="background:var(--grid);border:1px solid var(--orc)"></i>Cortado</span></div>
+        <div class="cmt"><h4>Leitura</h4><div id="cm"></div></div>
+      </div>
+    </div>
+    <p class="cap">Dados fictícios em R$ mil. Impacto: nota de 1 a 10 dada pelo gestor, a ser validada na revisão com a liderança.</p>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="shead"><span>2</span><h2>Tradicional × base zero</h2></div>
+  <div class="tw"><table id="cmp"></table></div>
+</section>
+
+<section class="wrap sec">
+  <div class="shead"><span>3</span><h2>O ciclo, da diretriz ao acompanhamento</h2></div>
+  <p class="lead">O base zero só funciona se continuar depois da aprovação. O acompanhamento mensal compara o realizado com cada pacote.</p>
+  <ol class="tl">
+    <li><span>Semanas 1–2</span><b>Diretrizes</b><p>A liderança define metas, teto e premissas (inflação, câmbio, volume).</p></li>
+    <li><span>Semanas 3–5</span><b>Pacotes</b><p>Cada gestor monta seus pacotes com custo, alternativas e consequência de não fazer.</p></li>
+    <li><span>Semanas 6–7</span><b>Priorização</b><p>Os pacotes são classificados por nível e impacto. Planejamento consolida e verifica consistência.</p></li>
+    <li><span>Semana 8</span><b>Revisão</b><p>Reuniões com cada área para defender os pacotes e negociar o que fica de fora.</p></li>
+    <li><span>Semana 9</span><b>Aprovação</b><p>Orçamento final aprovado e carregado nos sistemas por centro de custo.</p></li>
+    <li><span>Todo mês</span><b>Acompanhamento</b><p>Orçado × realizado por pacote, com variações explicadas e ações registradas.</p></li>
+  </ol>
+</section>
+
+<section class="wrap sec">
+  <div class="shead"><span>4</span><h2>Modelo de ficha do pacote de decisão</h2></div>
+  <p class="lead">Uma ficha por pacote. Os três níveis de serviço deixam a discussão concreta: o que acontece se gastarmos menos, o mesmo ou mais.</p>
+  <div class="g2">
+    <div class="card"><h3>Campos da ficha</h3><ul><li><b>Nome e dono:</b> quem responde pelo gasto.</li><li><b>Objetivo:</b> o problema que o pacote resolve.</li><li><b>Direcionador de custo:</b> o que faz o valor subir (headcount, horas, contratos).</li><li><b>Alternativas:</b> três níveis de serviço com custo de cada um.</li><li><b>Consequência de não fazer:</b> risco, multa, perda de eficiência.</li><li><b>Indicador de resultado:</b> como saberemos que valeu a pena.</li></ul></div>
+    <div class="card"><h3>Exemplo: treinamentos e certificações</h3><div class="tw"><table><thead><tr><th>Nível</th><th class="l">O que inclui</th><th>R$ mil</th></tr></thead><tbody><tr><td>Mínimo</td><td class="l">Só treinamentos obrigatórios por lei</td><td>60</td></tr><tr><td>Atual</td><td class="l">Obrigatórios mais um curso técnico por pessoa</td><td>150</td></tr><tr><td>Ampliado</td><td class="l">Inclui certificações e eventos do setor</td><td>240</td></tr></tbody></table></div><p style="margin-top:10px">Indicador: horas de treinamento por pessoa e quantidade de processos melhorados após o curso.</p></div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="shead"><span>5</span><h2>O que os cases de empresas abertas ensinam</h2></div>
+  <p class="lead">O base zero ganhou fama em grandes companhias. Resumi em linhas gerais o que está publicado, com as fontes. Os números da página anterior não vêm desses casos.</p>
+  <div class="cases">
+    <div class="card"><span class="tag">AB InBev e Ambev</span><h3>O método que popularizou o OBZ</h3><p>O grupo 3G Capital ajudou a tornar o base zero conhecido no Brasil e no mundo, a partir da cervejaria. Trabalhos acadêmicos sobre a Ambev o descrevem como exigência de gestão, ligado a metas e meritocracia.</p><p><a href="https://www.fm2s.com.br/blog/orcamento-base-zero-obz/amp" target="_blank" rel="noopener">FM2S: o que é o OBZ</a> · <a href="https://repositorio.apps.uern.br/xmlui/handle/123456789/320" target="_blank" rel="noopener">Estudo em revenda Ambev (UERN)</a></p></div>
+    <div class="card"><span class="tag">Kraft Heinz</span><h3>Economia de custo não é estratégia sozinha</h3><p>A Bloomberg registrou em 2019 que o base zero ajudou a eliminar US$ 1,7 bilhão em despesas. No mesmo texto, a empresa reconhecia uma baixa contábil de US$ 15,4 bilhões. A lição: cortar sem crescer receita nem investir em marcas não sustenta valor.</p><p><a href="https://prod.cm.bloomberg.com/news/articles/2019-02-28/kraft-heinz-couldn-t-stomach-3g-s-relentless-cost-cutting" target="_blank" rel="noopener">Bloomberg, fev. 2019</a></p></div>
+    <div class="card"><span class="tag">Unilever, Mondelez, Diageo, Kellogg</span><h3>Funciona como cultura, não como corte único</h3><p>Reportagens listam outras grandes empresas que usaram o método, com resultados desiguais. A McKinsey defende que o base zero rende mais quando vira hábito de gestão e quando parte da economia é reinvestida.</p><p><a href="https://news.yahoo.com/kraft-heinz-problems-shine-light-201024456.html" target="_blank" rel="noopener">Reuters via Yahoo</a> · <a href="https://www.mckinsey.com/capabilities/operations/our-insights/build-a-reinvestment-machine-with-zero-based-budgeting/pt-BR" target="_blank" rel="noopener">McKinsey: reinvestimento</a></p></div>
+  </div>
+  <div class="g3" style="margin-top:14px">
+    <div class="card"><h3>O que eu levo</h3><p>Pacotes bem descritos e donos claros importam mais que a planilha.</p></div>
+    <div class="card"><h3>O que eu evito</h3><p>Corte linear e prazo curto demais, que prejudicam o ânimo e a qualidade das propostas.</p></div>
+    <div class="card"><h3>O que eu acompanho</h3><p>Custo por pacote todo mês e o retorno do que foi reinvestido.</p></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Estudo de caso de Vitória Eliza Leonez · <a href="../index.html#projetos" data-back>Voltar ao portfólio</a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=(v,d=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(v,d=0)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tipEl=document.body.appendChild(Object.assign(document.createElement('div'),{className:'tip',role:'tooltip'}));
+function tip(el,html){const f=()=>typeof html==='function'?html():html;
+ el.addEventListener('pointermove',e=>{tipEl.innerHTML=f();tipEl.style.opacity=1;const w=tipEl.offsetWidth,x=Math.min(e.clientX+14,innerWidth-w-8);tipEl.style.transform=`translate(${Math.max(8,x)}px,${e.clientY+16}px)`});
+ el.addEventListener('pointerleave',()=>tipEl.style.opacity=0);
+ el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();tipEl.innerHTML=f();tipEl.style.opacity=1;tipEl.style.transform=`translate(${Math.max(8,Math.min(r.left,innerWidth-tipEl.offsetWidth-8))}px,${r.bottom+8}px)`});
+ el.addEventListener('blur',()=>tipEl.style.opacity=0)}
+const KW={py:'def|return|import|from|as|if|elif|else|for|in|while|with|try|except|raise|and|or|not|None|True|False|class|lambda|print',
+ sql:'SELECT|FROM|WHERE|GROUP BY|ORDER BY|JOIN|LEFT|ON|AS|AND|OR|CASE|WHEN|THEN|ELSE|END|SUM|COUNT|AVG|ROUND|BETWEEN|DESC|ASC|OVER|WITH|date_trunc|CURRENT_DATE',
+ dax:'VAR|RETURN|CALCULATE|SUMX|SUM|DIVIDE|IF|SWITCH|FILTER|ALL|AVERAGEX|MAX|MIN|DATESYTD|SAMEPERIODLASTYEAR|SELECTEDVALUE|TRUE|FALSE|BLANK|COUNTROWS|ISBLANK',
+ m:'let|in|each|type|number|date|null|true|false|if|then|else',
+ ps:'Get-ChildItem|ForEach-Object|Rename-Item|Write-Host|Filter|NewName|Where-Object|Copy-Item|Join-Path',
+ flow:'Gatilho|Ações|Condição|Sim|Não|Para cada|Se|Então|Senão|Recorrência|Fim',
+ xl:'SE|SOMASES|SOMARPRODUTO|PROCV|PROCX|SEERRO|MÁXIMO|MÍNIMO|ARRED'};
+const CM={py:'#',sql:'--',dax:'//',m:'//',ps:'#',flow:'#',xl:'//'};
+function hl(src,lang){const kw=KW[lang]||'',cm=(CM[lang]||'#').replace(/[/\-]/g,'\\$&');
+ const re=new RegExp(`(${cm}.*$)|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*')|\\b(\\d+(?:[.,]\\d+)?)\\b|(${kw?`(?<![\\wÀ-ÿ])(?:${kw})(?![\\wÀ-ÿ])`:'(?!)'})`,'gm');
+ let o='',i=0,m;while((m=re.exec(src))){o+=esc(src.slice(i,m.index));const t=esc(m[0]);o+=m[1]?`<span class="c">${t}</span>`:m[2]?`<span class="s">${t}</span>`:m[3]?`<span class="n">${t}</span>`:`<span class="k">${t}</span>`;i=m.index+m[0].length}
+ return o+esc(src.slice(i))}
+function codeBox(host,title,lang,src){const id='cb'+Math.random().toString(36).slice(2,8);
+ host.insertAdjacentHTML('beforeend',`<div class="codebox"><h3>${esc(title)}</h3><button class="cp" data-t="${id}">Copiar</button><pre id="${id}" tabindex="0">${hl(src,lang)}</pre></div>`)}
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const el=$(b.dataset.t);try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copiado'}catch(x){b.textContent='Selecione e copie'}setTimeout(()=>b.textContent='Copiar',1600)});
+const svg=(w,h,inner,extra='')=>`<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" ${extra}>${inner}</svg>`;
+
+
+const P=[
+ {n:'Folha e encargos da equipe mínima',nv:1,im:10,c:1480,d:'Equipe necessária para operar'},
+ {n:'Licenças de ERP e contabilidade',nv:1,im:10,c:360,d:'Contratos obrigatórios'},
+ {n:'Seguros e obrigações legais',nv:1,im:10,c:220,d:'Exigência regulatória'},
+ {n:'Manutenção e utilidades do escritório',nv:2,im:7,c:310,d:'Funcionamento do dia a dia'},
+ {n:'Auditoria e consultoria contábil',nv:2,im:8,c:280,d:'Revisão das demonstrações'},
+ {n:'Locação de veículos',nv:2,im:5,c:330,d:'Frota de apoio'},
+ {n:'Viagens e deslocamentos',nv:3,im:5,c:240,d:'Visitas a unidades'},
+ {n:'Treinamentos e certificações',nv:3,im:6,c:150,d:'Capacitação da equipe'},
+ {n:'Eventos e confraternizações',nv:3,im:3,c:90,d:'Clima e integração'},
+ {n:'Assinaturas e publicações',nv:3,im:2,c:45,d:'Material de consulta'},
+ {n:'Ferramentas de BI e automação',nv:4,im:9,c:120,d:'Novo: reduz horas manuais'},
+ {n:'Analista de dados (nova vaga)',nv:4,im:8,c:210,d:'Novo: análises de custo'}];
+const NV={1:['Essencial','var(--c1)'],2:['Necessário','var(--c3)'],3:['Desejável','var(--c2)'],4:['Novo','var(--c2)']};
+const ANT=3600,IPCA=.045;let ov={};
+const tot=P.reduce((s,p)=>s+p.c,0);
+function solve(cap){let rest=cap;const f={};
+ P.forEach((p,i)=>{if(ov[i]==='in'||p.nv===1){f[i]=1;rest-=p.c}});
+ const order=P.map((p,i)=>i).filter(i=>f[i]===undefined&&ov[i]!=='out').sort((a,b)=>(P[a].nv===2)!==(P[b].nv===2)?(P[a].nv===2?-1:1):P[b].im/P[b].c-P[a].im/P[a].c);
+ for(const i of order){if(P[i].c<=rest){f[i]=1;rest-=P[i].c}}
+ return f}
+function render(){
+ const cap=+$('cap').value;$('capv').textContent='R$ '+nf(cap)+' mil';
+ const f=solve(cap),ok=P.filter((p,i)=>f[i]),cut=P.filter((p,i)=>!f[i]);
+ const used=ok.reduce((s,p)=>s+p.c,0),ess=P.filter(p=>p.nv===1).reduce((s,p)=>s+p.c,0),trad=ANT*(1+IPCA);
+ const lost=cut.reduce((s,p)=>s+p.im,0);
+ $('kp').innerHTML=[['Orçamento proposto','R$ '+nf(used)+' mil',sg(used-ANT)+' mil vs ano anterior'],['Tradicional (+4,5%)','R$ '+nf(trad)+' mil',sg(used-trad)+' mil do base zero'],['Pacotes financiados',ok.length+' de '+P.length,cut.length+' ficaram de fora'],['Impacto não financiado',lost+' pontos',cut.length?'soma das notas dos cortados':'nenhum corte']].map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b><em>${x[2]}</em></div>`).join('');
+ $('rows').innerHTML=P.map((p,i)=>{const on=!!f[i],m=ov[i];const st=on?(p.nv===1?['g','✓','Obrigatório']:m==='in'?['n','📌','Fixado']:['g','✓','Financiado']):(m==='out'?['n','✕','Cortado por você']:['b','✕','Cortado']);
+  return `<button class="row${on?'':' off'}" data-i="${i}" role="listitem" aria-label="${p.n}, ${st[2]}"><span><b>${p.n}</b><em>${NV[p.nv][0]} · impacto ${p.im}/10 · ${p.d}</em></span><span class="v">${nf(p.c)}</span><span class="chip ${st[0]}">${st[1]} ${st[2]}</span></button>`}).join('');
+ const seg=[];for(const nv of[1,2,3,4])ok.filter(p=>p.nv===nv).forEach(p=>seg.push([p.c,NV[nv][1],p.n]));
+ const cutSum=cut.reduce((s,p)=>s+p.c,0);
+ $('stk').innerHTML=seg.map(s=>`<i style="width:${s[0]/tot*100}%;background:${s[1]}" title="${esc(s[2])}"></i>`).join('')+(cutSum?`<i style="width:${cutSum/tot*100}%;background:var(--grid);box-shadow:inset 0 0 0 1px var(--orc)" title="Cortado"></i>`:'');
+ let c=cap<ess?`O teto de R$ ${nf(cap)} mil está abaixo do mínimo essencial (R$ ${nf(ess)} mil). Os pacotes obrigatórios continuam financiados e o orçamento passa do teto: é o sinal de que a discussão precisa subir para a liderança.`:`Com teto de R$ ${nf(cap)} mil, ${ok.length} pacotes são financiados por R$ ${nf(used)} mil. `;
+ if(cap>=ess)c+=cut.length?`Ficam de fora: ${cut.map(p=>p.n.toLowerCase()).join(', ')}. `:'Nenhum pacote foi cortado. ';
+ const nw=ok.filter(p=>p.nv===4).length;if(cap>=ess)c+=nw?`${nw} dos 2 pacotes novos entraram, financiados pela redução de gastos de menor impacto.`:'Nenhum investimento novo coube neste teto.';
+ $('cm').textContent=c;
+ $('cmp').innerHTML=`<thead><tr><th>Critério</th><th class="l">Tradicional</th><th class="l">Base zero</th></tr></thead><tbody>
+ <tr><td>Ponto de partida</td><td class="l">Orçamento do ano anterior</td><td class="l">Zero, com pacotes de decisão</td></tr>
+ <tr><td>O que é discutido</td><td class="l">Só o aumento</td><td class="l">Todo o gasto</td></tr>
+ <tr><td>Valor neste exemplo</td><td class="l">R$ ${nf(trad)} mil (+4,5% sobre o ano anterior)</td><td class="l">R$ ${nf(used)} mil com o teto atual</td></tr>
+ <tr><td>Trabalho para as áreas</td><td class="l">Baixo</td><td class="l">Alto no primeiro ano, menor depois</td></tr>
+ <tr><td>Risco principal</td><td class="l">Levar ineficiências adiante</td><td class="l">Cortar demais e desmotivar equipes</td></tr></tbody>`}
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.row');if(!b)return;const i=+b.dataset.i;if(P[i].nv===1)return;if(ov[i])delete ov[i];else ov[i]=solve(+$('cap').value)[i]?'out':'in';render()});
+$('cap').addEventListener('input',render);
+$('rst').addEventListener('click',()=>{ov={};$('cap').value=3600;render()});
+render();
+
+{const framed=window.parent!==window;
+document.querySelectorAll('a[data-back]').forEach(a=>a.addEventListener('click',e=>{if(framed){e.preventDefault();parent.postMessage({t:'closeCase'},'*')}}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&framed)parent.postMessage({t:'closeCase'},'*')});}
+</script>
+</body>
+</html>

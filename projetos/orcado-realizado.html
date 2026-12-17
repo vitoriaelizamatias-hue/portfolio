@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçado x Realizado · Projeto de Vitória Eliza Leonez</title>
+<meta name="claude:search" content="Estudo de caso de FP&A com dashboard interativo de orçado versus realizado de uma empresa fictícia. O leitor filtra mês, centro de custo e tolerância e vê variações, ponte do orçado ao realizado e comentário automático. Visual claro em azul-gelo com azul elétrico. Também chamado de budget vs actual ou análise de variações.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fc3d1);--surf:light-dark(#ffffff,#0e2a37);--line:light-dark(#c4e0ea,#24495a);--grid:light-dark(#e6f1f5,#1a3a48);--blue:#2f6bff;--orc:light-dark(#9db3bd,#5d7c89);--bad:#dc3c3d;--good:light-dark(#008a17,#0aac23);--warn:#fbb315;--r2:12px;--r3:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;padding:12px clamp(10px,3vw,24px) 0}
+.top div{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(6,34,46,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#dff1f7}
+.top a{text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.top span{margin-left:auto;font-size:14px;color:#9fc3d1;padding-right:12px}
+@media(max-width:520px){.top span{display:none}}
+.hero{padding:clamp(36px,6vw,72px) 0 28px}
+.kick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.kick b{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--blue);color:#fff}
+.kick i{font-style:normal;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.hero h1{font-size:clamp(34px,5.4vw,60px);max-width:20ch;letter-spacing:-.02em}
+.hero p{font-size:18px;color:var(--soft);max-width:62ch;margin:18px 0 0}
+</style>
+<nav class="top"><div><a href="../index.html#projetos" data-back>← Voltar ao portfólio</a><span>Projeto 1 · FP&amp;A</span></div></nav>
+<header class="hero"><div class="wrap">
+  <div class="kick"><b>Estudo de caso</b><i>Power BI · Excel</i><i>Dados simulados</i></div>
+  <h1>O orçamento quase fechou, mas o total escondia dois desvios opostos</h1>
+  <p>Despesas de 2025 terminaram <strong>0,8% acima</strong> do orçado. Abrindo por centro de custo, Manutenção estourou <strong>7,5%</strong> e Marketing ficou <strong>10,8%</strong> abaixo, por campanha adiada, não por economia.</p>
+</div></header>
+
+<style>
+.case{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:clamp(36px,5vw,56px)}
+@media(max-width:960px){.case{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.case{grid-template-columns:minmax(0,1fr)}}
+.case div{background:var(--surf);border:1px solid var(--line);border-radius:var(--r2);padding:20px}
+.case h3{font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.case h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.case p{margin:0;font-size:15px;color:var(--soft)}
+</style>
+<section class="wrap case">
+  <div><h3>Contexto</h3><p>Indústria fictícia com 8 centros de custo e orçamento anual de despesas de R$ 14.258 mil. O fechamento mensal era feito em planilhas separadas por área.</p></div>
+  <div><h3>Problema</h3><p>A gestão olhava só o total. Um desvio pequeno no consolidado parecia sinal de controle, e os estouros por área apareciam tarde demais.</p></div>
+  <div><h3>Abordagem</h3><p>Base única de orçado e realizado por mês e centro de custo, faixa de tolerância ajustável, ponte do orçado ao realizado e comentário automático do período.</p></div>
+  <div><h3>O que a análise mostrou</h3><p>Manutenção (+R$ 163 mil) concentrou o estouro entre abril e setembro. Marketing (−R$ 94 mil) só compensou porque a campanha foi adiada e deve pesar no ano seguinte.</p></div>
+</section>
+
+<style>
+.dash{background:var(--surf);border:1px solid var(--line);border-radius:var(--r3);padding:clamp(16px,3vw,28px);box-shadow:0 24px 48px -32px rgba(6,34,46,.35)}
+.dhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px}
+.dhead h2{font-size:clamp(22px,2.6vw,28px)}
+.dhead small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.filters label{display:grid;gap:4px;white-space:nowrap;font-size:13px;font-weight:600;color:var(--soft)}
+select,input[type=range]{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px}
+input[type=range]{padding:0;accent-color:var(--blue);width:150px;background:none;border:0}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--soft);font:600 14px Inter,sans-serif;padding:0 14px;min-height:38px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px}
+.kpi span{font-size:13px;color:var(--soft);font-weight:600}
+.kpi b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px;margin-top:4px}
+.up{color:var(--bad)}.dn{color:var(--good)}
+.comment{background:var(--bg);border-left:3px solid var(--blue);border-radius:0 var(--r2) var(--r2) 0;padding:12px 16px;margin-bottom:20px;font-size:15px}
+.comment b{font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:960px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:var(--r2);padding:16px}
+.card h3{font-size:16px}
+.card small{display:block;color:var(--soft);font-size:13px;margin:2px 0 10px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--soft);margin-bottom:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg.ch{display:block;width:100%;overflow:visible}
+svg.ch text{font:12px Inter,sans-serif;fill:var(--soft)}
+svg.ch .lbl{fill:var(--ink);font-weight:600}
+.tip{position:fixed;pointer-events:none;background:#06222e;color:#dff1f7;font-size:13px;padding:8px 10px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:opacity .12s;z-index:20;max-width:240px}
+.tip b{display:block;color:#fff;margin-bottom:2px}
+.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-size:12.5px;color:var(--soft);text-align:right;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{text-align:right;padding:10px;border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.sel{background:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.chip.at{background:color-mix(in srgb,var(--warn) 22%,transparent);color:light-dark(#8a5a00,#fbb315)}
+.chip.ex{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+</style>
+<section class="wrap"><div class="dash" id="dash">
+  <div class="dhead">
+    <div><h2>Despesas operacionais 2025</h2><small id="sub">Maré Alta Alimentos (empresa fictícia) · valores em R$ mil</small></div>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Visão"><button id="vAcc" aria-pressed="true">Acumulado</button><button id="vMes" aria-pressed="false">Só o mês</button></div>
+      <label>Mês<select id="fMes"></select></label>
+      <label>Centro de custo<select id="fCC"></select></label>
+      <label>Tolerância: <span id="tolv">5%</span><input id="fTol" type="range" min="1" max="15" step="1" value="5"></label>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="comment" id="comment"></div>
+  <div class="grid2">
+    <div class="card"><h3>Orçado x Realizado por mês</h3><small id="c1s"></small>
+      <div class="legend"><span><i style="background:var(--orc)"></i>Orçado</span><span><i style="background:var(--blue)"></i>Realizado</span></div>
+      <svg class="ch" id="c1"></svg></div>
+    <div class="card"><h3>Variação por centro de custo</h3><small id="c2s"></small>
+      <div class="legend"><span><i style="background:var(--bad)"></i>Acima do orçado</span><span><i style="background:var(--good)"></i>Abaixo do orçado</span></div>
+      <svg class="ch" id="c2"></svg></div>
+    <div class="card full"><h3>Ponte do orçado ao realizado</h3><small>Quanto cada centro de custo somou ou tirou do total no período</small><svg class="ch" id="c3"></svg></div>
+    <div class="card full"><h3>Detalhe por centro de custo</h3><small>Clique numa linha para filtrar o painel</small>
+      <div class="scroll"><table><thead><tr><th>Centro de custo</th><th>Orçado</th><th>Realizado</th><th>Var. R$</th><th>Var. %</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+  </div>
+  <p class="note">Dados simulados de uma empresa fictícia, criados para demonstrar a análise.</p>
+</div></section>
+
+<style>
+.how{padding:clamp(48px,7vw,80px) 0}
+.how h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+.how>.wrap>p{color:var(--soft);max-width:62ch;margin:0 0 24px}
+.code{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.code{grid-template-columns:minmax(0,1fr)}}
+.code div{background:#0b1d26;color:#e6f1f5;border-radius:var(--r2);padding:16px 18px;position:relative}
+.code h3{font-size:14px;color:#9fc3d1;font-family:Inter,sans-serif;font-weight:600;margin-bottom:8px}
+.code pre{margin:0;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+.code .k{color:#7fa6ff}.code .s{color:#9fe0b4}.code .c{color:#5f8290}
+.cp{position:absolute;top:10px;right:10px;background:rgba(223,241,247,.1);color:#dff1f7;border:0;border-radius:8px;font:600 12px Inter,sans-serif;padding:0 10px;min-height:32px;cursor:pointer}
+footer{padding:28px 0 48px;color:var(--soft);font-size:14px}
+</style>
+<section class="how"><div class="wrap">
+  <h2>Como foi construído</h2>
+  <p>O modelo foi pensado para Power BI: uma tabela fato com orçado e realizado por mês e centro de custo, e medidas que calculam variação, status e acumulado. Esta versão web reproduz a mesma lógica para demonstração.</p>
+  <div class="code">
+    <div><h3>Medidas DAX: variação</h3><button class="cp" data-cp="d1">Copiar</button><pre id="d1"><span class="k">Var R$</span> = [Realizado] - [Orçado]
+
+<span class="k">Var %</span> =
+DIVIDE ( [Var R$], [Orçado] )
+
+<span class="k">Realizado Acum</span> =
+TOTALYTD ( [Realizado], dCalendario[Data] )</pre></div>
+    <div><h3>Medida DAX: status com tolerância</h3><button class="cp" data-cp="d2">Copiar</button><pre id="d2"><span class="k">Status</span> =
+<span class="k">VAR</span> tol = SELECTEDVALUE ( pTolerancia[Valor], 0.05 )
+<span class="k">VAR</span> v = [Var %]
+<span class="k">RETURN</span>
+SWITCH ( TRUE (),
+    v &gt; tol, <span class="s">"Estouro"</span>,
+    v &gt; tol / 2, <span class="s">"Atenção"</span>,
+    <span class="s">"Dentro"</span> )</pre></div>
+  </div>
+</div></section>
+<footer><div class="wrap">Projeto de Vitória Eliza Leonez · Dados simulados, empresa fictícia · <a href="../index.html#projetos" data-back>Voltar ao portfólio</a></div></footer>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+{
+const D={"meses": ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], "cc": {"Pessoal": {"orc": [420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 441, 672], "rea": [424, 408, 414, 413, 426, 424, 430, 410, 418, 408, 434, 672]}, "Manutenção": {"orc": [180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180], "rea": [175, 177, 182, 198, 217, 221, 223, 193, 201, 182, 178, 176]}, "Energia": {"orc": [165, 165, 158, 150, 142, 135, 135, 142, 150, 158, 165, 172], "rea": [184, 178, 154, 146, 145, 136, 137, 144, 150, 162, 179, 188]}, "Logística": {"orc": [130, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130], "rea": [133, 131, 133, 131, 132, 126, 128, 128, 142, 144, 142, 144]}, "Serviços de terceiros": {"orc": [95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95], "rea": [96, 94, 94, 93, 94, 97, 96, 96, 93, 96, 93, 94]}, "Marketing": {"orc": [42, 49, 70, 70, 77, 84, 56, 63, 70, 84, 98, 105], "rea": [43, 49, 70, 71, 79, 56, 35, 39, 45, 83, 96, 108]}, "TI": {"orc": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], "rea": [58, 56, 57, 56, 58, 56, 56, 55, 57, 56, 57, 58]}, "Administrativo": {"orc": [55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55], "rea": [55, 54, 57, 55, 54, 54, 54, 55, 56, 55, 54, 55]}}};
+const M=D.meses,CC=Object.keys(D.cc);
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const sgn=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+const pct=n=>(n>0?'+':n<0?'−':'')+Math.abs(n*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+let st={acc:true,m:11,cc:'Todos',tol:5};
+$('fMes').innerHTML=M.map((m,i)=>`<option value="${i}">${MES[i][0].toUpperCase()+MES[i].slice(1)}</option>`).join('');$('fMes').value=11;
+$('fCC').innerHTML=['Todos',...CC].map(c=>`<option>${c}</option>`).join('');
+const rng=()=>st.acc?[0,st.m]:[st.m,st.m];
+const sum=(a,[i,j])=>a.slice(i,j+1).reduce((s,v)=>s+v,0);
+const ccTot=c=>{const r=rng();return{o:sum(D.cc[c].orc,r),r:sum(D.cc[c].rea,r)}};
+const status=v=>{const t=st.tol/100;return v>t?['ex','▲','Estouro']:v>t/2?['at','●','Atenção']:['ok','✓','Dentro']};
+const tip=$('tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const x=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14),y=e.clientY-tip.offsetHeight-12;tip.style.left=x+'px';tip.style.top=(y<8?e.clientY+16:y)+'px'};
+const hideTip=()=>tip.style.opacity=0;
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);p&&p.appendChild(n);return n};
+const nice=v=>{const p=10**Math.floor(Math.log10(v||1)),f=v/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p};
+
+function c1(){const svg=$('c1'),W=svg.clientWidth,H=260,pl=44,pb=24,pt=8;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML='';
+  const sel=st.cc==='Todos'?CC:[st.cc];
+  const o=M.map((_,i)=>sel.reduce((s,c)=>s+D.cc[c].orc[i],0)),r=M.map((_,i)=>sel.reduce((s,c)=>s+D.cc[c].rea[i],0));
+  const mx=nice(Math.max(...o,...r)*1.05/4)*4,y=v=>pt+(H-pt-pb)*(1-v/mx),bw=(W-pl)/12;
+  for(let k=0;k<=4;k++){const v=mx*k/4;el('line',{x1:pl,x2:W,y1:y(v),y2:y(v),stroke:'var(--grid)'},svg);el('text',{x:pl-8,y:y(v)+4,'text-anchor':'end'},svg).textContent=fmt(v)}
+  const [a,b]=rng();
+  M.forEach((m,i)=>{const x=pl+i*bw,w=Math.max(3,(bw-10)/2),inR=i>=a&&i<=b,op=inR?1:.35;
+    const g=el('g',{opacity:op},svg);
+    const rb=(xx,v,f)=>el('path',{d:`M${xx},${y(0)} V${y(v)+4} q0,-4 4,-4 h${w-8} q4,0 4,4 V${y(0)} Z`,fill:f},g);
+    rb(x+4,o[i],'var(--orc)');rb(x+6+w,r[i],'var(--blue)');
+    el('text',{x:x+bw/2,y:H-6,'text-anchor':'middle'},svg).textContent=m;
+    const hit=el('rect',{x,y:pt,width:bw,height:H-pt-pb,fill:'transparent'},svg);
+    hit.addEventListener('pointermove',e=>{const v=r[i]-o[i];showTip(e,`<b>${MES[i]}</b>Orçado: ${fmt(o[i])}<br>Realizado: ${fmt(r[i])}<br>Variação: ${sgn(v)} (${pct(v/o[i])})`)});hit.addEventListener('pointerleave',hideTip)});
+  $('c1s').textContent=(st.cc==='Todos'?'Todos os centros':st.cc)+' · R$ mil · meses fora do período ficam esmaecidos';}
+
+function c2(){const svg=$('c2'),W=svg.clientWidth,rows=CC.map(c=>{const t=ccTot(c);return{c,v:t.r-t.o,p:(t.r-t.o)/t.o}}).sort((a,b)=>b.v-a.v);
+  const rh=30,H=rows.length*rh+8,lw=Math.min(150,W*.38),mx=Math.max(...rows.map(r=>Math.abs(r.v)))||1,cx=lw+(W-lw)/2,sc=(W-lw)/2-52;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML='';
+  el('line',{x1:cx,x2:cx,y1:0,y2:H,stroke:'var(--line)'},svg);
+  rows.forEach((r,i)=>{const y0=i*rh+6,len=Math.abs(r.v)/mx*sc,pos=r.v>=0,x=pos?cx:cx-len;
+    const g=el('g',{opacity:st.cc==='Todos'||st.cc===r.c?1:.35,style:'cursor:pointer'},svg);
+    el('text',{x:0,y:y0+14,class:'lbl'},g).textContent=r.c;
+    if(len>0.5)el('rect',{x,y:y0+3,width:Math.max(2,len),height:rh-12,rx:3,fill:pos?'var(--bad)':'var(--good)'},g);
+    el('text',{x:pos?cx+len+6:cx-len-6,y:y0+14,'text-anchor':pos?'start':'end'},g).textContent=pct(r.p);
+    const hit=el('rect',{x:0,y:y0,width:W,height:rh,fill:'transparent'},g);
+    hit.addEventListener('pointermove',e=>showTip(e,`<b>${r.c}</b>Variação: ${sgn(r.v)} mil (${pct(r.p)})`));hit.addEventListener('pointerleave',hideTip);
+    hit.addEventListener('click',()=>setCC(st.cc===r.c?'Todos':r.c))});
+  $('c2s').textContent=`${st.acc?'Acumulado até':'Mês de'} ${MES[st.m]} · % sobre o orçado`;}
+
+function c3(){const svg=$('c3'),W=svg.clientWidth,H=250,pt=22,pb=40;svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  const t=CC.map(c=>({c,...ccTot(c)})),O=t.reduce((s,x)=>s+x.o,0),R=t.reduce((s,x)=>s+x.r,0);
+  const steps=t.map(x=>({c:x.c,v:x.r-x.o})).sort((a,b)=>b.v-a.v);
+  let cum=O;const pts=[{l:'Orçado',a:0,b:O,tot:1}];steps.forEach(s=>{pts.push({l:s.c,a:cum,b:cum+s.v,v:s.v});cum+=s.v});pts.push({l:'Realizado',a:0,b:R,tot:1});
+  const lo=Math.min(...pts.filter(p=>!p.tot).flatMap(p=>[p.a,p.b]),O,R),hi=Math.max(...pts.flatMap(p=>[p.a,p.b]));
+  const base=Math.max(0,lo-(hi-lo)*1.2),y=v=>pt+(H-pt-pb)*(1-(v-base)/(hi-base)),bw=W/pts.length;
+  pts.forEach((p,i)=>{const x=i*bw+bw*.18,w=bw*.64,y1=y(Math.max(p.a,p.b)),y2=p.tot?y(base):y(Math.min(p.a,p.b));
+    const f=p.tot?(p.l==='Orçado'?'var(--orc)':'var(--blue)'):(p.v>=0?'var(--bad)':'var(--good)');
+    el('rect',{x,y:y1,width:w,height:Math.max(2,y2-y1),rx:3,fill:f},svg);
+    if(i<pts.length-1){const nx=(i+1)*bw+bw*.18,yy=y(p.tot?p.b:p.b);el('line',{x1:x+w,x2:nx,y1:yy,y2:yy,stroke:'var(--line)','stroke-dasharray':'3 3'},svg)}
+    el('text',{x:x+w/2,y:y1-6,'text-anchor':'middle',class:'lbl'},svg).textContent=p.tot?fmt(p.b):sgn(p.v);
+    const lab=el('text',{x:x+w/2,y:H-pb+16,'text-anchor':'middle'},svg);lab.textContent=W<620?p.l.split(' ')[0].slice(0,6):p.l.split(' ')[0];
+    const hit=el('rect',{x:i*bw,y:0,width:bw,height:H,fill:'transparent'},svg);
+    hit.addEventListener('pointermove',e=>showTip(e,`<b>${p.l}</b>${p.tot?'Total: '+fmt(p.b)+' mil':'Contribuição: '+sgn(p.v)+' mil'}`));hit.addEventListener('pointerleave',hideTip)});
+  el('text',{x:0,y:12},svg).textContent='Eixo começa em '+fmt(base)+' (R$ mil)';}
+
+function kpis(){const sel=st.cc==='Todos'?CC:[st.cc],t=sel.map(c=>ccTot(c)),O=t.reduce((s,x)=>s+x.o,0),R=t.reduce((s,x)=>s+x.r,0),v=R-O;
+  const out=CC.filter(c=>{const x=ccTot(c);return (x.r-x.o)/x.o>st.tol/100}).length;
+  $('kpis').innerHTML=`<div class="kpi"><span>Orçado</span><b>R$ ${fmt(O)} mil</b></div>
+  <div class="kpi"><span>Realizado</span><b>R$ ${fmt(R)} mil</b></div>
+  <div class="kpi"><span>Variação</span><b>${sgn(v)} mil</b><em class="${v>0?'up':'dn'}">${v>0?'▲':'▼'} ${pct(v/O)} ${v>0?'acima':'abaixo'} do orçado</em></div>
+  <div class="kpi"><span>Centros em estouro</span><b>${out} de ${CC.length}</b><em style="color:var(--soft)">acima da tolerância de ${st.tol}%</em></div>`;
+  const rows=CC.map(c=>{const x=ccTot(c);return{c,v:x.r-x.o,p:(x.r-x.o)/x.o}}),up=rows.filter(r=>r.v>0).sort((a,b)=>b.v-a.v),dn=rows.filter(r=>r.v<0).sort((a,b)=>a.v-b.v);
+  const per=st.acc?`No acumulado até ${MES[st.m]}`:`Em ${MES[st.m]}`;
+  let txt=st.cc==='Todos'?`${per}, as despesas ficaram <b>${sgn(v)} mil (${pct(v/O)})</b> ${v>=0?'acima':'abaixo'} do orçado.`:`${per}, ${st.cc} ficou <b>${sgn(v)} mil (${pct(v/O)})</b> ${v>=0?'acima':'abaixo'} do orçado.`;
+  if(st.cc==='Todos'){if(up[0])txt+=` A maior pressão veio de <b>${up[0].c}</b> (${sgn(up[0].v)} mil, ${pct(up[0].p)})${up[1]?` e ${up[1].c} (${sgn(up[1].v)} mil)`:''}.`;
+    if(dn[0])txt+=` Compensou em parte <b>${dn[0].c}</b> (${sgn(dn[0].v)} mil).`;}
+  $('comment').innerHTML='<b>Comentário do período:</b> '+txt;}
+
+function table(){const rows=CC.map(c=>({c,...ccTot(c)})).map(x=>({...x,v:x.r-x.o,p:(x.r-x.o)/x.o})).sort((a,b)=>b.v-a.v);
+  const O=rows.reduce((s,x)=>s+x.o,0),R=rows.reduce((s,x)=>s+x.r,0);
+  $('tb').innerHTML=rows.map(x=>{const [k,ic,l]=status(x.p);return `<tr data-c="${x.c}" class="${st.cc===x.c?'sel':''}"><td>${x.c}</td><td>${fmt(x.o)}</td><td>${fmt(x.r)}</td><td class="${x.v>0?'up':'dn'}">${sgn(x.v)}</td><td>${pct(x.p)}</td><td><span class="chip ${k}">${ic} ${l}</span></td></tr>`}).join('')+
+  `<tr style="font-weight:700;cursor:default"><td>Total</td><td>${fmt(O)}</td><td>${fmt(R)}</td><td class="${R>O?'up':'dn'}">${sgn(R-O)}</td><td>${pct((R-O)/O)}</td><td></td></tr>`;}
+
+const draw=()=>{kpis();c1();c2();c3();table()};
+const setCC=c=>{st.cc=c;$('fCC').value=c;draw()};
+$('fMes').onchange=e=>{st.m=+e.target.value;draw()};
+$('fCC').onchange=e=>setCC(e.target.value);
+$('fTol').oninput=e=>{st.tol=+e.target.value;$('tolv').textContent=st.tol+'%';draw()};
+const setV=a=>{st.acc=a;$('vAcc').setAttribute('aria-pressed',a);$('vMes').setAttribute('aria-pressed',!a);draw()};
+$('vAcc').onclick=()=>setV(true);$('vMes').onclick=()=>setV(false);
+$('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-c]');if(r)setCC(st.cc===r.dataset.c?'Todos':r.dataset.c)});
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($(b.dataset.cp).textContent);b.textContent='Copiado'}catch(e){b.textContent='Selecione e copie'}setTimeout(()=>b.textContent='Copiar',1600)}));
+const ro=new ResizeObserver(()=>{c1();c2();c3()});ro.observe($('dash'));
+draw();
+}
+</script>
+<script>
+{const framed=window.parent!==window;
+document.querySelectorAll('a[data-back]').forEach(a=>a.addEventListener('click',e=>{if(framed){e.preventDefault();parent.postMessage({t:'closeCase'},'*')}}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&framed)parent.postMessage({t:'closeCase'},'*')});}
+</script>
+</body>
+</html>

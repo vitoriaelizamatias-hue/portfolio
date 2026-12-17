@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports de consumo e custos · Projeto de Vitória Eliza Leonez</title>
+<meta name="claude:search" content="Estudo de caso com dados simulados: report interativo de consumo e custo de energia, água e gás de uma planta industrial, com decomposição da variação em volume, eficiência e preço, e três modelos de report.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fc3d1);--surf:light-dark(#ffffff,#0e2a37);--line:light-dark(#c4e0ea,#24495a);--grid:light-dark(#e6f1f5,#1a3a48);--blue:#2f6bff;--orc:light-dark(#8aa3ae,#5d7c89);--c1:light-dark(#2f6bff,#5b8cff);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--bad:#dc3c3d;--good:light-dark(#008a17,#0aac23);--warn:#fbb315;--r1:8px;--r2:12px;--r3:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:5;padding:12px clamp(10px,3vw,24px) 0}
+.top div{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(6,34,46,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#dff1f7}
+.top a{text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.top span{margin-left:auto;font-size:14px;color:#9fc3d1;padding-right:12px}
+@media(max-width:520px){.top span{display:none}}
+.hero{padding:clamp(36px,6vw,72px) 0 28px}
+.kick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.kick b{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--blue);color:#fff}
+.kick i{font-style:normal;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.hero h1{font-size:clamp(34px,5.4vw,60px);max-width:20ch;letter-spacing:-.02em}
+.hero p{font-size:18px;color:var(--soft);max-width:64ch;margin:18px 0 0}
+.case{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:clamp(36px,5vw,56px)}
+@media(max-width:960px){.case{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.case{grid-template-columns:minmax(0,1fr)}}
+.case div{background:var(--surf);border:1px solid var(--line);border-radius:var(--r2);padding:20px}
+.case h3{font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.case h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.case p{margin:0;font-size:15px;color:var(--soft)}
+.sec{padding-bottom:clamp(44px,6vw,72px)}
+.shead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
+.shead span{font:700 14px Inter,sans-serif;color:#fff;background:var(--blue);border-radius:999px;padding:3px 11px}
+.shead h2{font-size:clamp(24px,3vw,32px)}
+.lead{color:var(--soft);max-width:68ch;margin:0 0 18px}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:var(--r3);padding:clamp(16px,3vw,24px);box-shadow:0 24px 48px -32px rgba(6,34,46,.35)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r2);padding:18px}
+.card h3{font-size:18px;margin-bottom:8px}.card p{margin:0;color:var(--soft);font-size:15px}.card p+p{margin-top:8px}
+.card ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:15px}.card li+li{margin-top:4px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-bottom:16px}
+.filters label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap}
+select,input[type=search],input[type=text],input[type=number]{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r1);padding:0 12px;min-height:44px}
+input[type=range]{accent-color:var(--blue);min-height:44px;width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg);flex-wrap:wrap}
+.seg button,.tabs button{font:600 14px Inter,sans-serif;color:var(--soft);background:none;border:0;border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true],.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);min-height:44px}
+.btn{font:600 14px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px}
+.kpi span{font-size:13px;color:var(--soft);font-weight:600}
+.kpi b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:13px;font-weight:600;display:block;margin-top:4px;color:var(--soft)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px 2px 8px;white-space:nowrap}
+.chip.g{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.chip.w{background:color-mix(in srgb,var(--warn) 24%,transparent);color:light-dark(#8a5d00,#fbb315)}
+.chip.b{background:color-mix(in srgb,var(--bad) 16%,transparent);color:light-dark(#b02a2b,#ff7b7c)}
+.chip.n{background:var(--grid);color:var(--soft)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{font-size:12.5px;color:var(--soft);font-weight:700}
+td.l,th.l{text-align:left}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font:12px Inter,sans-serif;fill:var(--soft)}
+.chart .ax{stroke:var(--grid);stroke-width:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin:0 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cap{font-size:13px;color:var(--soft);margin:8px 0 0}
+.tip{position:fixed;left:0;top:0;z-index:20;pointer-events:none;opacity:0;background:var(--ink);color:var(--bg);border-radius:var(--r1);padding:8px 11px;font-size:13px;line-height:1.45;max-width:260px;transition:opacity .12s}
+.tip b{font-weight:700}
+.note{border-left:4px solid var(--blue);background:var(--surf);border-radius:0 var(--r2) var(--r2) 0;padding:14px 18px;color:var(--soft);font-size:15px;margin:0 0 18px}
+.note b{color:var(--ink)}
+.cmt{background:var(--bg);border:1px dashed var(--line);border-radius:var(--r2);padding:14px 16px;font-size:15px;margin-top:16px}
+.cmt h4{font-size:14px;color:var(--soft);margin-bottom:6px}
+.codebox{background:#0b1d26;color:#e6f1f5;border-radius:var(--r2);padding:16px 18px;position:relative}
+.codebox h3{font:600 14px Inter,sans-serif;color:#9fc3d1;margin-bottom:8px;padding-right:80px}
+.codebox pre{margin:0;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+.k{color:#7fa6ff}.s{color:#9fe0b4}.c{color:#6f98a8}.n{color:#ffcf7a}
+.cp{position:absolute;top:10px;right:10px;background:rgba(223,241,247,.1);color:#dff1f7;border:0;border-radius:8px;font:600 12px Inter,sans-serif;padding:0 10px;min-height:32px;cursor:pointer}
+.src{font-size:14px;color:var(--soft)}.src li{margin:4px 0}.src a{color:var(--ink);text-underline-offset:3px}
+details.acc{border:1px solid var(--line);border-radius:var(--r2);background:var(--surf);padding:0 16px}
+details.acc+details.acc{margin-top:8px}
+details.acc summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
+details.acc p{margin:0 0 14px;color:var(--soft);font-size:15px}
+footer{padding:28px 0 48px;color:var(--soft);font-size:14px}
+
+
+.wf{display:grid;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r2);padding:14px}
+.wf .b{border-radius:6px;background:var(--grid);border:1px dashed var(--orc);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;font-weight:600;color:var(--soft);padding:8px;min-height:52px}
+.wf .hd{background:var(--blue);color:#fff;border:0;min-height:36px}
+.wf .t4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wf .t2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wf .tall{min-height:120px}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:15px}
+.spec dt{font-weight:700}.spec dd{margin:0;color:var(--soft)}
+@media(max-width:560px){.spec{grid-template-columns:minmax(0,1fr)}}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.chk li{display:flex;gap:10px;align-items:flex-start;color:var(--soft);font-size:15px}
+.chk li::before{content:"✓";font-weight:800;color:var(--good);flex:none}
+.sel{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+
+</style>
+</head>
+<body>
+<nav class="top"><div><a href="../index.html#projetos" data-back>← Voltar ao portfólio</a><span>Projeto · Custos</span></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kick"><b>Estudo de caso</b><i>Custos · Operações · Power BI</i><i>Dados simulados</i></div>
+  <h1>Reports de consumo e custos: por que o gasto subiu?</h1>
+  <p>Três modelos de report para acompanhar energia, água e gás de uma planta industrial fictícia. O ponto central: separar quanto da variação veio do volume produzido, da eficiência do consumo e do preço pago.</p>
+</div></header>
+<section class="wrap case">
+  <div><h3>Contexto</h3><p>Uma planta de beneficiamento acompanha o custo de três utilidades. A liderança recebia só o total gasto, mês a mês, sem explicação.</p></div>
+  <div><h3>Problema</h3><p>Custo maior que o orçado pode ser produção acima do previsto (bom sinal), consumo ineficiente (problema da operação) ou tarifa mais cara (fora do controle). Cada causa pede uma ação diferente.</p></div>
+  <div><h3>Abordagem</h3><p>Decompor a variação em três efeitos, acompanhar o consumo específico (por tonelada produzida) e padronizar três modelos de report para públicos distintos.</p></div>
+  <div><h3>O que mostrou</h3><p>No segundo semestre, o consumo específico de energia saiu da meta e a tarifa subiu. A produção maior mascarava parte do problema no total.</p></div>
+</section>
+
+<section class="wrap sec">
+  <div class="shead"><span>1</span><h2>O report, na prática</h2></div>
+  <p class="lead">Escolha a utilidade e o período. Os efeitos, o gráfico, a tabela e o comentário se atualizam juntos.</p>
+  <div class="box">
+    <div class="filters">
+      <label>Utilidade<select id="u"><option value="energia">Energia elétrica</option><option value="agua">Água</option><option value="gas">Gás natural</option><option value="total">Total das três</option></select></label>
+      <label>Período<select id="per"></select></label>
+      <label>Gráfico<span class="seg" id="met"><button aria-pressed="true" data-m="cu">Custo por tonelada</button><button aria-pressed="false" data-m="ce">Consumo específico</button></span></label>
+    </div>
+    <div class="kpis" id="kp"></div>
+    <div class="g2">
+      <div><h3 style="font-size:17px;margin-bottom:6px">Do orçado ao realizado</h3><div id="wf"></div><p class="cap" id="wfc"></p></div>
+      <div><h3 style="font-size:17px;margin-bottom:6px" id="lt">Custo por tonelada</h3><div class="legend"><span><i style="background:var(--c1)"></i>Realizado</span><span><i style="background:var(--orc)"></i>Orçado / meta</span><span><i style="background:color-mix(in srgb,var(--blue) 20%,transparent)"></i>Período selecionado</span></div><div id="ln"></div></div>
+    </div>
+    <div class="cmt"><h4>Comentário gerado</h4><div id="cm"></div></div>
+    <div class="tw" style="margin-top:16px"><table id="tb"></table></div>
+    <p class="cap">Efeito volume = (produção real − orçada) × consumo orçado × preço orçado. Efeito eficiência = produção real × (consumo real − orçado) × preço orçado. Efeito preço = produção real × consumo real × (preço real − orçado). A soma dos três é exatamente a variação de custo.</p>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="shead"><span>2</span><h2>Três modelos de report</h2></div>
+  <p class="lead">Cada modelo responde a uma pergunta diferente e é feito para quem vai ler. Escolha um para ver a estrutura.</p>
+  <div class="tabs" role="tablist" id="mt"></div>
+  <div class="g2">
+    <div class="wf" id="mw" aria-label="Esboço do layout do modelo"></div>
+    <div class="box"><dl class="spec" id="ms"></dl></div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="shead"><span>3</span><h2>O que todo report de custos precisa ter</h2></div>
+  <div class="g2">
+    <div class="card"><h3>Para ser lido em 2 minutos</h3><ul class="chk"><li>Uma frase de abertura com o resultado e a causa principal.</li><li>Comparação sempre com o orçado e com o mês anterior.</li><li>Custo total e custo unitário lado a lado.</li><li>Status por item com ícone e texto, não só cor.</li><li>Próximo passo com responsável e prazo.</li></ul></div>
+    <div class="card"><h3>Para ser confiável</h3><ul class="chk"><li>Fonte e data de fechamento de cada número no rodapé.</li><li>Definição de consumo específico escrita no próprio report.</li><li>Mesma regra de cálculo todo mês, documentada.</li><li>Ajustes manuais marcados e justificados.</li><li>Reconciliação do total com a contabilidade.</li></ul></div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="shead"><span>4</span><h2>Como calcular</h2></div>
+  <p class="lead">As mesmas regras em DAX (Power BI) e em Excel, para quem prefere uma planilha.</p>
+  <div class="g2" id="codes"></div>
+</section>
+
+<footer><div class="wrap">Estudo de caso de Vitória Eliza Leonez · <a href="../index.html#projetos" data-back>Voltar ao portfólio</a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=(v,d=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(v,d=0)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tipEl=document.body.appendChild(Object.assign(document.createElement('div'),{className:'tip',role:'tooltip'}));
+function tip(el,html){const f=()=>typeof html==='function'?html():html;
+ el.addEventListener('pointermove',e=>{tipEl.innerHTML=f();tipEl.style.opacity=1;const w=tipEl.offsetWidth,x=Math.min(e.clientX+14,innerWidth-w-8);tipEl.style.transform=`translate(${Math.max(8,x)}px,${e.clientY+16}px)`});
+ el.addEventListener('pointerleave',()=>tipEl.style.opacity=0);
+ el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();tipEl.innerHTML=f();tipEl.style.opacity=1;tipEl.style.transform=`translate(${Math.max(8,Math.min(r.left,innerWidth-tipEl.offsetWidth-8))}px,${r.bottom+8}px)`});
+ el.addEventListener('blur',()=>tipEl.style.opacity=0)}
+const KW={py:'def|return|import|from|as|if|elif|else|for|in|while|with|try|except|raise|and|or|not|None|True|False|class|lambda|print',
+ sql:'SELECT|FROM|WHERE|GROUP BY|ORDER BY|JOIN|LEFT|ON|AS|AND|OR|CASE|WHEN|THEN|ELSE|END|SUM|COUNT|AVG|ROUND|BETWEEN|DESC|ASC|OVER|WITH|date_trunc|CURRENT_DATE',
+ dax:'VAR|RETURN|CALCULATE|SUMX|SUM|DIVIDE|IF|SWITCH|FILTER|ALL|AVERAGEX|MAX|MIN|DATESYTD|SAMEPERIODLASTYEAR|SELECTEDVALUE|TRUE|FALSE|BLANK|COUNTROWS|ISBLANK',
+ m:'let|in|each|type|number|date|null|true|false|if|then|else',
+ ps:'Get-ChildItem|ForEach-Object|Rename-Item|Write-Host|Filter|NewName|Where-Object|Copy-Item|Join-Path',
+ flow:'Gatilho|Ações|Condição|Sim|Não|Para cada|Se|Então|Senão|Recorrência|Fim',
+ xl:'SE|SOMASES|SOMARPRODUTO|PROCV|PROCX|SEERRO|MÁXIMO|MÍNIMO|ARRED'};
+const CM={py:'#',sql:'--',dax:'//',m:'//',ps:'#',flow:'#',xl:'//'};
+function hl(src,lang){const kw=KW[lang]||'',cm=(CM[lang]||'#').replace(/[/\-]/g,'\\$&');
+ const re=new RegExp(`(${cm}.*$)|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*')|\\b(\\d+(?:[.,]\\d+)?)\\b|(${kw?`(?<![\\wÀ-ÿ])(?:${kw})(?![\\wÀ-ÿ])`:'(?!)'})`,'gm');
+ let o='',i=0,m;while((m=re.exec(src))){o+=esc(src.slice(i,m.index));const t=esc(m[0]);o+=m[1]?`<span class="c">${t}</span>`:m[2]?`<span class="s">${t}</span>`:m[3]?`<span class="n">${t}</span>`:`<span class="k">${t}</span>`;i=m.index+m[0].length}
+ return o+esc(src.slice(i))}
+function codeBox(host,title,lang,src){const id='cb'+Math.random().toString(36).slice(2,8);
+ host.insertAdjacentHTML('beforeend',`<div class="codebox"><h3>${esc(title)}</h3><button class="cp" data-t="${id}">Copiar</button><pre id="${id}" tabindex="0">${hl(src,lang)}</pre></div>`)}
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const el=$(b.dataset.t);try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copiado'}catch(x){b.textContent='Selecione e copie'}setTimeout(()=>b.textContent='Copiar',1600)});
+const svg=(w,h,inner,extra='')=>`<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" ${extra}>${inner}</svg>`;
+
+
+const M=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const PO=[9800,9600,10200,10400,10600,10800,11000,11000,10800,10600,10200,9800];
+const PR=[9950,9500,10350,10300,10900,10750,11400,11600,11200,10900,10500,10100];
+const U={
+ energia:{n:'Energia elétrica',un:'kWh/t',co:118,po:.63,cr:[117,119,118,117,119,118,124,127,129,126,123,121],pr:[.62,.62,.63,.63,.64,.64,.68,.69,.70,.70,.71,.71],f:1000,pun:'R$/kWh',d:1},
+ agua:{n:'Água',un:'m³/t',co:1.9,po:4.8,cr:[1.88,1.9,1.92,1.9,1.87,1.85,1.9,1.93,1.95,1.9,1.88,1.86],pr:[4.8,4.8,4.8,4.9,4.9,4.9,5.1,5.1,5.1,5.2,5.2,5.2],f:1000,pun:'R$/m³',d:2},
+ gas:{n:'Gás natural',un:'Nm³/t',co:31,po:3.1,cr:[31,30.5,31.2,31,30.8,31.4,31.2,32.8,33.5,32.1,31.5,31.2],pr:[3.1,3.1,3.1,3.12,3.15,3.2,3.25,3.3,3.4,3.4,3.35,3.3],f:1000,pun:'R$/Nm³',d:1}};
+const KEYS=['energia','agua','gas'];
+const cost=(k,m,real)=>{const u=U[k];return real?PR[m]*u.cr[m]*u.pr[m]/u.f:PO[m]*u.co*u.po/u.f};
+function eff(k,m){const u=U[k];return{vol:(PR[m]-PO[m])*u.co*u.po/u.f,ef:PR[m]*(u.cr[m]-u.co)*u.po/u.f,pr:PR[m]*u.cr[m]*(u.pr[m]-u.po)/u.f}}
+const PERS=[['Ano inteiro',0,11],['1º semestre',0,5],['2º semestre',6,11],['1º trimestre',0,2],['2º trimestre',3,5],['3º trimestre',6,8],['4º trimestre',9,11]];
+$('per').innerHTML='<optgroup label="Períodos">'+PERS.map((p,i)=>`<option value="p${i}"${i==2?' selected':''}>${p[0]}</option>`).join('')+'</optgroup><optgroup label="Meses">'+M.map((m,i)=>`<option value="m${i}">${m}</option>`).join('')+'</optgroup>';
+let met='cu';
+function rng(){const v=$('per').value;if(v[0]==='p'){const p=PERS[+v.slice(1)];return[p[1],p[2],p[0]]}const i=+v.slice(1);return[i,i,M[i]]}
+const keysOf=u=>u==='total'?KEYS:[u];
+const sumC=(ks,a,b,real)=>{let s=0;for(const k of ks)for(let m=a;m<=b;m++)s+=cost(k,m,real);return s};
+const sumEff=(ks,a,b)=>{const r={vol:0,ef:0,pr:0};for(const k of ks)for(let m=a;m<=b;m++){const e=eff(k,m);r.vol+=e.vol;r.ef+=e.ef;r.pr+=e.pr}return r};
+const prodSum=(a,b,arr)=>{let s=0;for(let m=a;m<=b;m++)s+=arr[m];return s};
+function render(){
+ const uk=$('u').value,ks=keysOf(uk),[a,b,pl]=rng(),O=sumC(ks,a,b,0),R=sumC(ks,a,b,1),V=R-O,e=sumEff(ks,a,b);
+ const tO=prodSum(a,b,PO),tR=prodSum(a,b,PR),cuO=O*1000/tO,cuR=R*1000/tR;
+ const name=uk==='total'?'as três utilidades':U[uk].n.toLowerCase();
+ $('kp').innerHTML=[['Custo realizado','R$ '+nf(R)+' mil',sg(V)+' mil vs orçado ('+sg(V/O*100,1)+'%)'],['Custo orçado','R$ '+nf(O)+' mil','Produção orçada: '+nf(tO)+' t'],['Custo por tonelada','R$ '+nf(cuR,2),'Orçado: R$ '+nf(cuO,2)+' ('+sg((cuR/cuO-1)*100,1)+'%)'],['Produção','' +nf(tR)+' t',sg((tR/tO-1)*100,1)+'% vs orçada']].map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b><em>${x[2]}</em></div>`).join('');
+ // waterfall
+ const steps=[['Orçado',O,'t'],['Volume',e.vol,'d'],['Eficiência',e.ef,'d'],['Preço',e.pr,'d'],['Realizado',R,'t']];
+ const base=Math.min(O,R)-Math.max(Math.abs(e.vol),Math.abs(e.ef),Math.abs(e.pr),(Math.abs(V)))*1.6,top=Math.max(O,R)+Math.max(Math.abs(e.vol),Math.abs(e.ef),Math.abs(e.pr))*.9;
+ const W=520,H=270,pl_=16,pb=44,pt=26,bw=62,gap=(W-pl_*2-bw*5)/4,y=v=>pt+(H-pt-pb)*(1-(v-base)/(top-base));
+ let run=O,g='';
+ steps.forEach((s,i)=>{const x=pl_+i*(bw+gap);let y0,y1,fill,lab;
+  if(s[2]==='t'){y0=y(s[1]);y1=y(base);fill=i===0?'var(--orc)':'var(--c1)';lab='R$ '+nf(s[1])}
+  else{const nxt=run+s[1];y0=y(Math.max(run,nxt));y1=y(Math.min(run,nxt));fill=s[1]>0?'var(--c2)':'var(--c3)';lab=sg(s[1])+' mil';run=nxt}
+  const hh=Math.max(2,y1-y0);
+  g+=`<rect x="${x}" y="${y0}" width="${bw}" height="${hh}" rx="4" fill="${fill}" data-i="${i}" tabindex="0"/><text x="${x+bw/2}" y="${y0-7}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${lab}</text><text x="${x+bw/2}" y="${H-pb+20}" text-anchor="middle">${s[0]}</text>`;
+  if(i<4)g+=`<line x1="${x+bw}" x2="${x+bw+gap}" y1="${s[2]==='t'?y(s[1]):y(run)}" y2="${s[2]==='t'?y(s[1]):y(run)}" stroke="var(--orc)" stroke-dasharray="3 3"/>`});
+ g+=`<line class="ax" x1="0" x2="${W}" y1="${H-pb}" y2="${H-pb}"/>`;
+ $('wf').innerHTML=svg(W,H,g,'aria-label="Ponte do custo orçado ao realizado"');
+ $('wfc').textContent=`Eixo vertical cortado (começa em R$ ${nf(base)} mil) para os efeitos aparecerem. Laranja: aumenta o custo. Verde: reduz.`;
+ const tx=['Custo orçado de R$ '+nf(O)+' mil','Efeito do volume produzido: '+sg(e.vol)+' mil','Efeito do consumo por tonelada: '+sg(e.ef)+' mil','Efeito do preço pago: '+sg(e.pr)+' mil','Custo realizado de R$ '+nf(R)+' mil'];
+ $('wf').querySelectorAll('rect').forEach(r=>tip(r,()=>tx[+r.dataset.i]));
+ // comentario
+ const arr=[['do volume produzido',e.vol],['do consumo por tonelada (eficiência)',e.ef],['do preço pago',e.pr]].sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
+ const dir=V>=0?'acima':'abaixo';
+ let c=`Em ${pl.toLowerCase()}, o custo de ${name} foi de R$ ${nf(R)} mil, ${nf(Math.abs(V/O*100),1)}% ${dir} do orçado (${sg(V)} mil). O maior efeito veio ${arr[0][0]} (${sg(arr[0][1])} mil)`;
+ c+=arr[1]&&Math.abs(arr[1][1])>1?`, seguido ${arr[1][0]} (${sg(arr[1][1])} mil).`:'.';
+ c+=` O custo por tonelada ficou em R$ ${nf(cuR,2)}, contra R$ ${nf(cuO,2)} previstos.`;
+ const ex=e.ef>Math.abs(V)*.3?' O desvio de eficiência é o que a operação consegue atacar: vale investigar equipamentos e rotinas nos meses mais afastados da meta.':e.pr>Math.abs(V)*.3?' A tarifa explica boa parte do desvio; vale avaliar contrato, horário de consumo ou reajuste do orçado.':'';
+ $('cm').textContent=c+ex;
+ // linha
+ const isCE=met==='ce'&&uk!=='total';
+ $('lt').textContent=isCE?'Consumo específico ('+U[uk].un+')':'Custo por tonelada (R$/t)';
+ const real=[],orc=[];for(let m=0;m<12;m++){if(isCE){real.push(U[uk].cr[m]);orc.push(U[uk].co)}else{real.push(sumC(ks,m,m,1)*1000/PR[m]);orc.push(sumC(ks,m,m,0)*1000/PO[m])}}
+ const all=real.concat(orc),mn=Math.min(...all),mx=Math.max(...all),pad=(mx-mn)*.18||1,lo=mn-pad,hi=mx+pad;
+ const W2=520,H2=270,L=44,Rr=70,T=18,B=30,x=m=>L+(W2-L-Rr)*m/11,y2=v=>T+(H2-T-B)*(1-(v-lo)/(hi-lo));
+ let s='';for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;s+=`<line class="ax" x1="${L}" x2="${W2-Rr}" y1="${y2(v)}" y2="${y2(v)}"/><text x="${L-6}" y="${y2(v)+4}" text-anchor="end">${nf(v,isCE&&U[uk].d>1?2:isCE?0:1)}</text>`}
+ s+=`<rect class="sel" x="${x(a)-12}" y="${T}" width="${x(b)-x(a)+24}" height="${H2-T-B}" rx="6"/>`;
+ M.forEach((m,i)=>s+=`<text x="${x(i)}" y="${H2-8}" text-anchor="middle">${m}</text>`);
+ const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y2(v).toFixed(1)).join(' ');
+ s+=`<path d="${path(orc)}" fill="none" stroke="var(--orc)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(real)}" fill="none" stroke="var(--c1)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ real.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y2(v)}" r="4" fill="var(--c1)" stroke="var(--surf)" stroke-width="2"/>`);
+ s+=`<text x="${x(11)+10}" y="${y2(real[11])+4}" style="fill:var(--ink);font-weight:700">Realizado</text><text x="${x(11)+10}" y="${y2(orc[11])+(real[11]>orc[11]?18:-6)}">Orçado</text>`;
+ s+=M.map((m,i)=>`<rect x="${x(i)-(W2-L-Rr)/22}" y="${T}" width="${(W2-L-Rr)/11}" height="${H2-T-B}" fill="transparent" data-m="${i}" tabindex="0"/>`).join('');
+ $('ln').innerHTML=svg(W2,H2,s,'aria-label="Evolução mensal"');
+ $('ln').querySelectorAll('rect[data-m]').forEach(r=>{const i=+r.dataset.m;tip(r,()=>`<b>${M[i]}</b><br>Realizado: ${nf(real[i],isCE&&U[uk].d>1?2:1)}<br>Orçado: ${nf(orc[i],isCE&&U[uk].d>1?2:1)}<br>Desvio: ${sg((real[i]/orc[i]-1)*100,1)}%`)});
+ // tabela
+ let t='<thead><tr><th>Mês</th><th>Produção (t)</th><th>vs orç.</th>'+(uk!=='total'?`<th>Consumo (${U[uk].un})</th><th>Meta</th>`:'')+'<th>Custo (R$ mil)</th><th>Orçado</th><th>Desvio</th><th class="l">Status</th></tr></thead><tbody>';
+ for(let m=0;m<12;m++){const r=sumC(ks,m,m,1),o=sumC(ks,m,m,0),d=(r/o-1)*100,st=d<=2?['g','✓','Dentro']:d<=5?['w','!','Atenção']:['b','✕','Fora'];
+  t+=`<tr${m>=a&&m<=b?' style="background:color-mix(in srgb,var(--blue) 7%,transparent)"':''}><td>${M[m]}</td><td>${nf(PR[m])}</td><td>${sg((PR[m]/PO[m]-1)*100,1)}%</td>${uk!=='total'?`<td>${nf(U[uk].cr[m],U[uk].d>1?2:1)}</td><td>${nf(U[uk].co,U[uk].d>1?2:1)}</td>`:''}<td>${nf(r)}</td><td>${nf(o)}</td><td>${sg(d,1)}%</td><td class="l"><span class="chip ${st[0]}">${st[1]} ${st[2]}</span></td></tr>`}
+ $('tb').innerHTML=t+'</tbody>';
+}
+['u','per'].forEach(i=>$(i).addEventListener('change',render));
+$('met').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;met=b.dataset.m;$('met').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('u').addEventListener('change',()=>{const ce=$('met').querySelector('[data-m=ce]');ce.disabled=$('u').value==='total';ce.style.opacity=ce.disabled?.45:1});
+// modelos
+const MOD=[
+ {t:'One-page executivo',w:'<div class="b hd">Título com a conclusão do mês</div><div class="t4"><div class="b">Custo total</div><div class="b">Custo por t</div><div class="b">Produção</div><div class="b">Status geral</div></div><div class="t2"><div class="b tall">Ponte orçado → realizado</div><div class="b tall">Tendência 12 meses</div></div><div class="b">O que mudou · Por quê · O que fazer</div>',
+  s:[['Público','Diretoria e gerência'],['Frequência','Mensal, até o 5º dia útil'],['Pergunta','O custo está sob controle e, se não, por quê?'],['Campos','Custo real e orçado, custo por tonelada, três efeitos, status, plano de ação'],['Regra de ouro','Cabe em uma página e abre com a conclusão']]},
+ {t:'Operacional semanal',w:'<div class="b hd">Semana 27 · consumo por turno e por linha</div><div class="t2"><div class="b tall">Consumo específico por turno</div><div class="b tall">Ranking de linhas fora da meta</div></div><div class="t4"><div class="b">Alertas</div><div class="b">Paradas</div><div class="b">Meta da semana</div><div class="b">Ações abertas</div></div>',
+  s:[['Público','Supervisão e manutenção'],['Frequência','Semanal, toda segunda-feira'],['Pergunta','Onde o consumo saiu da meta e o que fazer hoje?'],['Campos','Consumo por turno e linha, alerta de desvio, ocorrências de parada, ações em aberto'],['Regra de ouro','Mostra o problema onde alguém consegue agir']]},
+ {t:'Custo unitário por produto',w:'<div class="b hd">Custo por tonelada por produto</div><div class="t2"><div class="b tall">Composição: energia, água, gás, mão de obra</div><div class="b tall">Real × padrão por produto</div></div><div class="b">Produtos com maior desvio de margem</div>',
+  s:[['Público','Controladoria e comercial'],['Frequência','Mensal, após o fechamento'],['Pergunta','Quanto custa produzir cada item e qual margem sobra?'],['Campos','Custo por tonelada por componente, custo padrão, desvio, margem de contribuição'],['Regra de ouro','Mesma regra de rateio todo mês, documentada']]}];
+let mi=0;
+$('mt').innerHTML=MOD.map((m,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}">${m.t}</button>`).join('');
+const mrender=()=>{$('mw').innerHTML=MOD[mi].w;$('ms').innerHTML=MOD[mi].s.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');$('mt').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',i==mi))};
+$('mt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mi=+b.dataset.i;mrender()}});
+mrender();
+codeBox($('codes'),'DAX · três efeitos','dax',`Efeito Volume =
+SUMX ( Fato,
+  ( Fato[ProdReal] - Fato[ProdOrc] ) * Fato[ConsOrc] * Fato[PrecoOrc] ) / 1000
+
+Efeito Eficiencia =
+SUMX ( Fato,
+  Fato[ProdReal] * ( Fato[ConsReal] - Fato[ConsOrc] ) * Fato[PrecoOrc] ) / 1000
+
+Efeito Preco =
+SUMX ( Fato,
+  Fato[ProdReal] * Fato[ConsReal] * ( Fato[PrecoReal] - Fato[PrecoOrc] ) ) / 1000
+
+Custo por tonelada =
+DIVIDE ( SUMX ( Fato, Fato[ProdReal] * Fato[ConsReal] * Fato[PrecoReal] ),
+         SUM ( Fato[ProdReal] ) )`);
+codeBox($('codes'),'Excel · mesma lógica na planilha','xl',`// colunas: B produção real | C produção orç. | D consumo real | E consumo orç. | F preço real | G preço orç.
+Volume      =(B2-C2)*E2*G2/1000
+Eficiência  =B2*(D2-E2)*G2/1000
+Preço       =B2*D2*(F2-G2)/1000
+Variação    =B2*D2*F2/1000-C2*E2*G2/1000
+Confere     =SE(ARRED(H2-(I2+J2+K2);6)=0;"ok";"revisar")`);
+render();
+
+{const framed=window.parent!==window;
+document.querySelectorAll('a[data-back]').forEach(a=>a.addEventListener('click',e=>{if(framed){e.preventDefault();parent.postMessage({t:'closeCase'},'*')}}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&framed)parent.postMessage({t:'closeCase'},'*')});}
+</script>
+</body>
+</html>
