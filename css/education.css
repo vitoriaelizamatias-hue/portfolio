@@ -1,0 +1,198 @@
+/* Formação: cartões com progresso. */
+.edhub {
+  color: var(--sx-ink);
+}
+.edhub .sub {
+  color: var(--sx-soft);
+  margin-bottom: 16px;
+}
+.ecard {
+  flex: 0 0 clamp(260px, 30vw, 330px);
+  scroll-snap-align: start;
+  background: var(--sx-card);
+  border-radius: 12px;
+  border: 1px solid var(--sx-line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  outline: 0;
+}
+.ecard:hover,
+.ecard:focus-visible {
+  transform: scale(1.04);
+  box-shadow:
+    0 20px 40px -18px #000,
+    0 0 0 2px var(--c);
+  z-index: 2;
+}
+.eart {
+  position: relative;
+  aspect-ratio: 16/8;
+  background: var(--c);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 16px;
+  overflow: hidden;
+}
+.eart::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.22) 45%, transparent 60%);
+  transform: translateX(-100%);
+}
+.ecard:hover .eart::after {
+  transform: translateX(100%);
+  transition: transform 0.9s;
+}
+.seal {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  flex: none;
+}
+.seal svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.seal .tr {
+  stroke: rgba(255, 255, 255, 0.25);
+}
+.seal .pg {
+  stroke: #fff;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+.seal span {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: rgba(3, 19, 25, 0.35);
+  display: grid;
+  place-items: center;
+  font:
+    700 15px 'Space Grotesk',
+    sans-serif;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.eart .pct {
+  font:
+    700 clamp(34px, 4vw, 44px)/1 'Space Grotesk',
+    sans-serif;
+  color: #fff;
+}
+.eart .pct small {
+  display: block;
+  font:
+    500 13px Inter,
+    sans-serif;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+.ok {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+}
+.ok path {
+  stroke: var(--c);
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.6s 0.9s;
+}
+.on .ok path {
+  stroke-dashoffset: 0;
+}
+.ebar {
+  height: 4px;
+  background: color-mix(in srgb, var(--sx-hi) 12%, transparent);
+}
+.ebar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #2f6bff;
+  transition: width 1.6s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+.ecard.done .ebar i {
+  background: #3ddc97;
+}
+.ebody {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.ebody b {
+  font:
+    700 18px/1.2 'Space Grotesk',
+    sans-serif;
+  color: var(--sx-hi);
+}
+.ebody em {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--sx-soft);
+}
+.ebody p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--sx-t2);
+}
+.tagst {
+  align-self: flex-start;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.tagst.go {
+  background: #2f6bff;
+  color: #fff;
+}
+.tagst.dn {
+  background: #3ddc97;
+  color: #06222e;
+}
+.skl .skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 8px 40px;
+}
+.skills h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.chips span {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  font-weight: 500;
+  font-size: 15px;
+}
+.chips.hot span {
+  background: var(--ink);
+  color: var(--bg);
+}

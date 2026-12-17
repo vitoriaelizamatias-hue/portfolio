@@ -1,0 +1,15 @@
+/* Fundo animado (canvas) fixo atrás das seções. */
+#bgfx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+body {
+  background: transparent;
+}
+html {
+  background: var(--bg);
+}

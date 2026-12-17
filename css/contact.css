@@ -1,0 +1,208 @@
+/* Contato e rodapé. */
+.contact {
+  background: transparent;
+  color: #fff;
+}
+.contact h2 {
+  font-size: var(--disp);
+  max-width: 16ch;
+}
+.contact p {
+  font-size: 18px;
+  max-width: 52ch;
+  color: #dde7ff;
+}
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+.links a {
+  display: block;
+  background: #fff;
+  color: #06222e;
+  text-decoration: none;
+  border-radius: 16px;
+  padding: 18px 22px;
+  min-height: 44px;
+}
+.links a b {
+  display: block;
+  font:
+    700 18px 'Space Grotesk',
+    sans-serif;
+}
+.links a span {
+  font-size: 14px;
+  color: #3d5a66;
+  overflow-wrap: anywhere;
+}
+.links a {
+  position: relative;
+  padding-left: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.links a:hover,
+.links a:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px #0004;
+}
+.ci {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  overflow: visible;
+}
+.ci-mail .bd {
+  fill: #2f6bff;
+}
+.ci-mail .fl {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 24px 22px;
+  animation: flap 6s ease-in-out infinite;
+}
+.ci-mail .lt {
+  fill: #fff;
+  stroke: #2f6bff;
+  stroke-width: 2.5;
+  animation: letter 6s ease-in-out infinite;
+}
+.ci-mail .ln {
+  stroke: #2f6bff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+  animation: letter 6s ease-in-out infinite;
+}
+@keyframes flap {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  65%,
+  85% {
+    transform: scaleY(-0.55) translateY(-6px);
+  }
+}
+@keyframes letter {
+  0%,
+  55%,
+  100% {
+    transform: translateY(8px);
+  }
+  65%,
+  85% {
+    transform: translateY(-6px);
+  }
+}
+.links a:hover .ci-mail .fl {
+  animation-duration: 1.6s;
+}
+.links a:hover .ci-mail .lt,
+.links a:hover .ci-mail .ln {
+  animation-duration: 1.6s;
+}
+.ci-net .lk {
+  stroke: #2f6bff;
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+  fill: none;
+  animation: dash 2.4s linear infinite;
+}
+.ci-net .nd {
+  fill: #fff;
+  stroke: #2f6bff;
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 3.2s ease-in-out infinite;
+}
+.ci-net .n2 {
+  animation-delay: 0.6s;
+}
+.ci-net .n3 {
+  animation-delay: 1.2s;
+}
+.ci-net .n4 {
+  animation-delay: 1.8s;
+}
+.ci-net .hd,
+.ci-net .bo {
+  fill: #2f6bff;
+}
+.ci-net .hd {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    fill: #fff;
+  }
+  50% {
+    transform: scale(1.15);
+    fill: #2f6bff;
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+.links a:hover .ci-net .lk {
+  animation-duration: 1.2s;
+}
+.ci-in {
+  border-radius: 7px;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.links a:hover .ci-in,
+.links a:focus-visible .ci-in {
+  transform: scale(1.12) rotate(-6deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ci * {
+    animation: none !important;
+  }
+  .links a,
+  .ci-in {
+    transition: none;
+  }
+}
+
+.note {
+  font-size: 13px;
+  margin-top: 16px;
+  color: #dde7ff;
+}
+footer {
+  background: var(--foot);
+  color: #9fc3d1;
+  font-size: 14px;
+  padding: 24px 0;
+}

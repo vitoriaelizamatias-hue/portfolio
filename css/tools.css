@@ -1,0 +1,154 @@
+/* Ferramentas e IA: cartões e animações. */
+.tools {
+  background: transparent;
+  color: var(--sx-ink);
+  position: relative;
+  overflow: hidden;
+}
+.tools .sub {
+  color: var(--sx-soft);
+}
+.tgh {
+  font-size: 20px;
+  margin: 0 0 16px;
+  color: var(--sx-ink);
+}
+.tgrid + .tgh {
+  margin-top: 40px;
+}
+.tgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 138px), 1fr));
+  gap: clamp(12px, 1.6vw, 18px);
+}
+.tool {
+  --c: #fff;
+  background: var(--sx-card);
+  border: 1px solid var(--sx-line);
+  border-radius: var(--r3);
+  padding: 24px 16px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+  opacity: 0;
+  transform: translateY(24px) scale(0.9);
+}
+.tools.on .tool {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s var(--d),
+    transform 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) var(--d),
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.tool:hover,
+.tool:focus-within {
+  border-color: var(--c);
+  box-shadow:
+    0 0 0 1px var(--c),
+    0 18px 40px -16px var(--c);
+  transform: translateY(-6px) !important;
+}
+.ring {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(from var(--a, 0deg), var(--c), transparent 40%, var(--c) 70%, transparent);
+  animation: spin 6s linear infinite;
+}
+.tool:hover .ring {
+  animation-duration: 1.4s;
+}
+.ico {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #06222e;
+  display: grid;
+  place-items: center;
+  animation: bob 3.2s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+.ico i {
+  font-size: 40px;
+  color: var(--c);
+  transition: transform 0.4s;
+}
+.ico svg {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.4s;
+}
+.tool:hover .ico i,
+.tool:hover .ico svg {
+  transform: scale(1.15) rotate(-6deg);
+}
+.tool b {
+  font:
+    700 18px 'Space Grotesk',
+    sans-serif;
+}
+.tool p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--sx-soft);
+}
+.a.tool,
+a.tool {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tool .go {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--c);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: 0.25s;
+}
+.tool:hover .go,
+.tool:focus-visible .go {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .tool .go {
+    opacity: 0.85;
+    transform: none;
+  }
+}
+.tool .cert {
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--c);
+  color: #06222e;
+}
+@property --a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes spin {
+  to {
+    --a: 360deg;
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
