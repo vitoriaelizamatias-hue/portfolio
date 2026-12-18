@@ -50,6 +50,19 @@ const tools = [
   },
   { n: 'HTML', c: '#f06529', i: 'devicon-html5-plain', p: 'Estrutura de páginas web' },
   { n: 'CSS', c: '#2ea3f2', i: 'devicon-css3-plain', p: 'Estilo e layout de páginas web' },
+  {
+    n: 'Pacote Office',
+    c: '#e8590c',
+    s: S('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+    p: 'Word, PowerPoint, Outlook e Teams no dia a dia de trabalho',
+  },
+  {
+    n: 'VS Code',
+    c: '#2f8fe0',
+    i: 'devicon-vscode-plain',
+    p: 'Editor para scripts, páginas web e automações',
+  },
+  { n: 'PyCharm', c: '#21d789', i: 'devicon-pycharm-plain', p: 'Ambiente completo para projetos em Python' },
 ];
 
 const ais = [
@@ -74,6 +87,12 @@ const ais = [
       '<path d="M5 19L15 9"/><path d="M15 9l2-2"/><path d="M18 3l.8 1.8L20.6 5.6l-1.8.8L18 8.2l-.8-1.8L15.4 5.6l1.8-.8zM9 4l.5 1.1 1.1.5-1.1.5L9 7.2l-.5-1.1-1.1-.5 1.1-.5zM19.5 12l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z" fill="currentColor" stroke="none"/>',
     ),
     p: 'Assistente integrado ao Excel e ao Microsoft 365',
+  },
+  {
+    n: 'Gemini',
+    c: '#4c8df6',
+    s: S('<path d="M12 3c.6 5 4 8.4 9 9-5 .6-8.4 4-9 9-.6-5-4-8.4-9-9 5-.6 8.4-4 9-9z"/>'),
+    p: 'Pesquisa, comparação de ideias e explicações rápidas',
   },
 ];
 

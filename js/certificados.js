@@ -14,6 +14,9 @@ const col = {
   FGV: '#00305a',
   'Jovens Talentos Finanças': '#2f6bff',
   iluminus: '#e86a10',
+  Adapta: '#6b3fd4',
+  Asimov: '#0f766e',
+  'Edson Toshio Institute': '#8a1c2b',
 };
 
 const M = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -110,7 +113,7 @@ document.addEventListener('click', (e) => {
     document.getElementById('dtop').innerHTML =
       `<button class="close" aria-label="Fechar" data-close>×</button><em style="font-style:normal;font-weight:600;opacity:.85">${c[1]}</em><h3>${c[0]}</h3>`;
     document.getElementById('dbody').innerHTML =
-      `<dl><dt>Emitido em</dt><dd>${fd(c[2])}</dd><dt>Instituição</dt><dd>${c[1]}</dd>${c[3] ? `<dt>Credencial</dt><dd>${c[3]}</dd>` : ''}</dl>${c[4] ? `<p>${c[4]}</p>` : ''}`;
+      `<dl><dt>Emitido em</dt><dd>${fd(c[2])}</dd><dt>Instituição</dt><dd>${c[1]}</dd>${c[3] ? `<dt>Credencial</dt><dd>${c[3]}</dd>` : ''}</dl>${c[4] ? `<p>${c[4]}</p>` : ''}${c[5] || c[6] ? `<div class="dact">${c[6] ? `<a class="dbtn p" href="${c[6]}" target="_blank" rel="noopener">Ver certificado (PDF)</a>` : ''}${c[5] ? `<a class="dbtn" href="${c[5]}" target="_blank" rel="noopener">Verificar credencial</a>` : ''}</div>` : ''}`;
     dlg.showModal();
     return;
   }

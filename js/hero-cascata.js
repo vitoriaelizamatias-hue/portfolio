@@ -58,7 +58,7 @@ document.getElementById('labs').innerHTML = labs;
     pt: [
       'Sabia? Comecei na Salinor em 2021, como aprendiz de contabilidade.',
       'São três graduações: Economia, Ciências Contábeis e Matemática.',
-      'Já são 54 certificados de 21 instituições. E sigo estudando!',
+      'Já são 66 certificados de 24 instituições. E sigo estudando!',
       'Curiosidade: FP&A vem de Financial Planning & Analysis, a área que planeja e analisa o desempenho financeiro da empresa.',
       'Dica de dados: olhe o gráfico antes de confiar só na média. Veja os quartetos de Anscombe nos projetos.',
       'Fui professora de matemática. Explicar número com clareza virou parte do meu trabalho.',
@@ -67,7 +67,7 @@ document.getElementById('labs').innerHTML = labs;
     en: [
       'Did you know? I started at Salinor in 2021, as an accounting apprentice.',
       'I hold three degrees: Economics, Accounting and Mathematics.',
-      "That's 54 certificates from 21 institutions. And I keep studying!",
+      "That's 66 certificates from 24 institutions. And I keep studying!",
       "Fun fact: FP&A stands for Financial Planning & Analysis, the area that plans and analyzes a company's financial performance.",
       "Data tip: look at the chart before trusting the average alone. See Anscombe's quartet in the projects.",
       'I used to teach math. Explaining numbers clearly became part of my job.',

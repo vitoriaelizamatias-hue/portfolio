@@ -181,16 +181,90 @@
   border-radius: 7px;
   transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
+.ci {
+  transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transform-origin: 50% 100%;
+}
+.links a:hover .ci,
+.links a:focus-visible .ci {
+  transform: scale(1.35) translateY(-4px);
+}
+.links:has(a:hover) a:not(:hover) .ci {
+  transform: scale(1.12);
+}
 .links a:hover .ci-in,
 .links a:focus-visible .ci-in {
-  transform: scale(1.12) rotate(-6deg);
+  transform: scale(1.35) translateY(-4px) rotate(-6deg);
+}
+.mailwrap {
+  position: relative;
+  display: flex;
+}
+.mailwrap > a {
+  flex: 1;
+  padding-right: 60px;
+}
+.cpi {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  margin-top: -18px;
+  height: 36px;
+  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #5a7683;
+  cursor: pointer;
+  font:
+    600 12.5px Inter,
+    sans-serif;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.cpi:hover,
+.cpi:focus-visible {
+  background: #2f6bff1a;
+  color: #2f6bff;
+}
+.cpi svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cpi .ck {
+  display: none;
+}
+.cpi.copied {
+  color: #0a7a4a;
+}
+.cpi.copied .ic {
+  display: none;
+}
+.cpi.copied .ck {
+  display: block;
+}
+.cpt {
+  white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) {
   .ci * {
     animation: none !important;
   }
   .links a,
-  .ci-in {
+  .ci,
+  .ci-in,
+  .cpi {
     transition: none;
   }
 }

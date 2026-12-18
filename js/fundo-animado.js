@@ -14,6 +14,61 @@
     clock = 0,
     prog = 0;
   const N = 28;
+  /* rede de pontos (efeito do fundo original): pontos à deriva, linhas entre vizinhos, repulsão do cursor e rótulos financeiros subindo */
+  let net = true;
+  try {
+    net = localStorage.getItem('vel-net') !== '0';
+  } catch (e) {}
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let pts = [];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const tk = document.createElement('div');
+  tk.className = 'ftick';
+  tk.setAttribute('aria-hidden', 'true');
+  tk.innerHTML = [
+    '↗ FORECAST / 3M',
+    'ROI • ANÁLISE',
+    '∑ DADOS &amp; FINANÇAS',
+    'FP&amp;A / OPERAÇÕES',
+    'CASH FLOW ↗',
+  ]
+    .map((t) => `<span>${t}</span>`)
+    .join('');
+  document.body.appendChild(tk);
+  const tkl = [...tk.children].map((el, i, a) => ({
+    el,
+    i,
+    n: a.length,
+    y: 0,
+    vy: -rnd(0.2, 0.4),
+    x: 0,
+    h: 24,
+  }));
+  const placeTk = () => {
+    const nar = W < 800,
+      xs = nar ? [0.04, 0, 0.47, 0, 0.8] : [0.04, 0.19, 0.39, 0.62, 0.81];
+    tkl.forEach((t) => {
+      t.x = xs[t.i] * W;
+      t.h = t.el.offsetHeight || 24;
+      t.y = (H * (t.i + 0.5)) / t.n;
+      t.el.style.transform = `translate3d(${t.x}px,${t.y}px,0)`;
+    });
+  };
+  const mkPts = () => {
+    const n = Math.min(W < 700 ? 28 : 58, Math.max(20, Math.round((W * H) / 30000)));
+    pts = Array.from({ length: n }, () => {
+      const d = rnd(0, 7),
+        sp = rnd(0.36, 0.68);
+      return { x: rnd(0, W), y: rnd(0, H), vx: Math.cos(d) * sp, vy: Math.sin(d) * sp, r: rnd(1.2, 2.2) };
+    });
+  };
+  const setNet = (v) => {
+    net = v;
+    tk.hidden = !net || still;
+    document.querySelectorAll('[data-act=net]').forEach((b) => b.setAttribute('aria-pressed', String(net)));
+    if (typeof draw === 'function') draw();
+  };
+  document.addEventListener('netchange', (e) => setNet(e.detail));
   const walk = () => {
     let v = 0.45,
       o = [];
@@ -154,6 +209,10 @@
     cv.height = H * d;
     cx.setTransform(d, 0, 0, d, 0, 0);
     tones();
+    mkPts();
+    placeTk();
+    tk.hidden = !net || still;
+    document.querySelectorAll('[data-act=net]').forEach((b) => b.setAttribute('aria-pressed', String(net)));
   };
   const curve = (p, n) => {
     cx.moveTo(p[0][0], p[0][1]);
@@ -176,12 +235,36 @@
     const g = 36,
       oy = -(scrollY * 0.1) % g;
     cx.fillStyle = FG;
-    for (let y = oy; y < H + g; y += g)
-      for (let x = g / 2; x < W; x += g) {
-        const k = Math.max(0, 1 - Math.hypot(x - smx, y - smy) / 240);
-        cx.globalAlpha = 0.045 + k * 0.09;
-        cx.fillRect(x - 0.6 - k * 0.3, y - 0.6 - k * 0.3, 1.2 + k * 0.6, 1.2 + k * 0.6);
+    if (net) {
+      const reach = W < 700 ? 110 : 155;
+      cx.lineWidth = 0.75;
+      cx.strokeStyle = LN;
+      cx.fillStyle = FG;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        for (let j = i + 1; j < pts.length; j++) {
+          const b = pts[j],
+            d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d >= reach) continue;
+          cx.globalAlpha = (1 - d / reach) * 0.3;
+          cx.beginPath();
+          cx.moveTo(a.x, a.y);
+          cx.lineTo(b.x, b.y);
+          cx.stroke();
+        }
+        cx.globalAlpha = 0.55;
+        cx.beginPath();
+        cx.arc(a.x, a.y, a.r, 0, 7);
+        cx.fill();
       }
+      cx.globalAlpha = 1;
+    } else
+      for (let y = oy; y < H + g; y += g)
+        for (let x = g / 2; x < W; x += g) {
+          const k = Math.max(0, 1 - Math.hypot(x - smx, y - smy) / 240);
+          cx.globalAlpha = 0.045 + k * 0.09;
+          cx.fillRect(x - 0.6 - k * 0.3, y - 0.6 - k * 0.3, 1.2 + k * 0.6, 1.2 + k * 0.6);
+        }
     /* série: área + linha + média + ponto */
     const top = H * 0.62,
       h = H * 0.3,
@@ -226,6 +309,34 @@
     const dt = Math.min(0.05, (ts - (last || ts)) / 1000);
     last = ts;
     clock += dt;
+    if (net) {
+      const st = Math.min(dt * 60, 3);
+      for (const p of pts) {
+        if (smx > -900) {
+          const dx = p.x - mx,
+            dy = p.y - my,
+            d = Math.hypot(dx, dy);
+          if (d > 0 && d < 145) {
+            const f = (1 - d / 145) * 0.12 * st;
+            p.vx += (dx / d) * f;
+            p.vy += (dy / d) * f;
+          }
+        }
+        p.vx = Math.max(-0.85, Math.min(0.85, p.vx * 0.999));
+        p.vy = Math.max(-0.85, Math.min(0.85, p.vy * 0.999));
+        p.x += p.vx * st * 0.5;
+        p.y += p.vy * st * 0.5;
+        if (p.x < -10) p.x = W + 10;
+        if (p.x > W + 10) p.x = -10;
+        if (p.y < -10) p.y = H + 10;
+        if (p.y > H + 10) p.y = -10;
+      }
+      for (const t of tkl) {
+        t.y += t.vy * st;
+        if (t.y < -t.h - 20) t.y = H + rnd(20, 140);
+        t.el.style.transform = `translate3d(${t.x}px,${t.y}px,0)`;
+      }
+    }
     if (prog < 1) prog = Math.min(1, prog + dt / 7);
     else {
       for (let i = 0; i < N; i++) cur[i] += (tgt[i] - cur[i]) * dt * 0.3;

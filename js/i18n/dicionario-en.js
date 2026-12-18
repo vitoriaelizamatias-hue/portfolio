@@ -11,10 +11,10 @@ const EN = {
   'Abrir menu': 'Open menu',
   'Fechar menu': 'Close menu',
   Fechar: 'Close',
-  'Analista de Planejamento & Orçamento · FP&A · Dados e sistemas':
-    'Planning & Budgeting Analyst · FP&A · Data and Systems',
-  'Economista com base em matemática e contabilidade. Uno FP&A e desenvolvimento de sistemas: análises, dashboards e automações que deixam a decisão mais clara.':
-    'Economist with a background in mathematics and accounting. I combine FP&A and systems development: analyses, dashboards and automations that make decisions clearer.',
+  'Analista de Planejamento & Orçamento · FP&A e Operações · Dados e sistemas':
+    'Planning & Budgeting Analyst · FP&A and Operations · Data and Systems',
+  'Economista com base em matemática e contabilidade. Uno FP&A, operações e desenvolvimento de sistemas: análises, dashboards e automações que deixam a decisão mais clara.':
+    'Economist with a background in mathematics and accounting. I combine FP&A, operations and systems development: analyses, dashboards and automations that make decisions clearer.',
   'Entrar em contato': 'Get in touch',
   'Ver projetos': 'View projects',
   'Minha trajetória em cascata': 'My journey as a waterfall',
@@ -27,16 +27,22 @@ const EN = {
   Orçamento: 'Budgeting',
   'FP&A + Dados': 'FP&A + Data',
   hoje: 'today',
+  operações: 'operations',
+  Operações: 'Operations',
+  'indicadores e análise de divergências': 'indicators and variance analysis',
+  'Utilidades e consumíveis': 'Utilities and consumables',
+  'consumo, custos e automação dos dados': 'consumption, costs and data automation',
   Perfil: 'Profile',
-  'FP&A e Sistemas': 'FP&A and Systems',
+  'FP&A, Operações e Sistemas': 'FP&A, Operations and Systems',
   'Leitura de 1 min': '1 min read',
   'Analista de Planejamento e Orçamento': 'Planning and Budgeting Analyst',
   'Em números': 'By the numbers',
   'graduações: 1 concluída e 2 em andamento': 'degrees: 1 completed and 2 in progress',
   'início da carreira, como aprendiz contábil': 'start of my career, as an accounting apprentice',
+  'certificados em finanças, dados, gestão e IA': 'certificates in finance, data, management and AI',
   'certificados em finanças, dados e gestão': 'certificates in finance, data and management',
-  'foco atual: planejamento financeiro apoiado por sistemas e dados':
-    'current focus: financial planning backed by systems and data',
+  'foco atual: planejamento financeiro e operações apoiados por sistemas e dados':
+    'current focus: financial planning and operations backed by systems and data',
   'Transformar dados em informações mais acessíveis.': 'Turning data into more accessible information.',
   '— o que busco em cada projeto': '— what I aim for in every project',
   'desenvolvimento de sistemas': 'systems development',
@@ -141,6 +147,29 @@ const EN = {
   'Estilo e layout de páginas web': 'Web page styling and layout',
   'Pesquisa, rascunhos e apoio na construção de fórmulas': 'Research, drafts and help building formulas',
   'Análise de documentos, redação e apoio em código': 'Document analysis, writing and coding help',
+  'Word, PowerPoint, Outlook e Teams no dia a dia de trabalho':
+    'Word, PowerPoint, Outlook and Teams in day-to-day work',
+  'Editor para scripts, páginas web e automações': 'Editor for scripts, web pages and automations',
+  'Ambiente completo para projetos em Python': 'Full environment for Python projects',
+  'Pesquisa, comparação de ideias e explicações rápidas': 'Research, comparing ideas and quick explanations',
+  'Copiado!': 'Copied!',
+  'Inteligência artificial e automação': 'Artificial intelligence and automation',
+  'Ver certificado (PDF)': 'View certificate (PDF)',
+  'Verificar credencial': 'Verify credential',
+  'Curso livre da escola de IA Adapta, com 7 horas.': 'Free course from the Adapta AI school, 7 hours.',
+  'Curso livre da escola de IA Adapta, com 5 horas.': 'Free course from the Adapta AI school, 5 hours.',
+  'Curso livre da escola de IA Adapta, com 3 horas.': 'Free course from the Adapta AI school, 3 hours.',
+  'Curso livre da escola de IA Adapta, com 4 horas.': 'Free course from the Adapta AI school, 4 hours.',
+  'Python, LangChain e construção de aplicações de IA, com 4 horas.':
+    'Python, LangChain and building AI applications, 4 hours.',
+  'Automação de processos com ferramentas no-code e low-code, com 8 horas.':
+    'Process automation with no-code and low-code tools, 8 hours.',
+  'Opex e Capex, fluxo de caixa, LCC, payback simples e descontado e VPL.':
+    'Opex and Capex, cash flow, LCC, simple and discounted payback and NPV.',
+  '↗ FORECAST / 3M': '↗ FORECAST / 3M',
+  'ROI • ANÁLISE': 'ROI • ANALYSIS',
+  '∑ DADOS & FINANÇAS': '∑ DATA & FINANCE',
+  'FP&A / OPERAÇÕES': 'FP&A / OPERATIONS',
   'Assistente integrado ao Excel e ao Microsoft 365': 'Assistant built into Excel and Microsoft 365',
   'Do primeiro contato com a contabilidade à rotina de planejamento que conduzo hoje.':
     'From my first contact with accounting to the planning routine I lead today.',

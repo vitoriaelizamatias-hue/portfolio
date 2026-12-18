@@ -35,6 +35,17 @@
       ],
     },
     {
+      f: 'operacoes.yaml',
+      t: 'Operações',
+      lang: 'YAML',
+      c: '#4db6ac',
+      items: [
+        ['Inteligência operacional', 'indicadores e análise de divergências'],
+        ['Utilidades e consumíveis', 'consumo, custos e automação dos dados'],
+        ['Padronização de processos', 'instruções de trabalho'],
+      ],
+    },
+    {
       f: 'gestao.yaml',
       t: 'Gestão',
       lang: 'YAML',
@@ -53,7 +64,6 @@
       items: [
         ['Apresentações gerenciais', 'storytelling para a liderança'],
         ['Didática', 'professora de matemática e monitora'],
-        ['Padronização de processos', 'instruções de trabalho'],
       ],
     },
   ];

@@ -64,6 +64,10 @@
     'chatgpt',
     'claude',
     'copilot',
+    'pacoteoffice',
+    'vscode',
+    'pycharm',
+    'gemini',
   ];
   const route = () => {
     const h = location.hash.slice(1);

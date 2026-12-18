@@ -7,6 +7,46 @@
   z-index: -1;
   pointer-events: none;
 }
+.ftick {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 13%, #000 87%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 13%, #000 87%, transparent);
+}
+.ftick[hidden] {
+  display: none;
+}
+.ftick span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  color: light-dark(rgba(24, 66, 140, 0.4), rgba(150, 190, 255, 0.4));
+  font:
+    500 0.72rem/1.4 'JetBrains Mono',
+    ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  letter-spacing: 0.09em;
+  will-change: transform;
+}
+@media (max-width: 800px) {
+  .ftick span:nth-child(2),
+  .ftick span:nth-child(4) {
+    display: none;
+  }
+}
+.hb.nb svg {
+  width: 20px;
+  height: 20px;
+}
+.hb.nb[aria-pressed='false'] {
+  opacity: 0.6;
+}
 body {
   background: transparent;
 }

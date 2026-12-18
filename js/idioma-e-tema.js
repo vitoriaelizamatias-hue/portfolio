@@ -126,7 +126,7 @@
     '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   const moon =
     '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>';
-  const btns = `<button class="hb" type="button" data-act="theme" aria-label="Alternar tema claro e escuro">${sun}${moon}</button><button class="lg" type="button" data-act="lang" aria-label="Switch to English"><span data-l="pt" class="on">PT</span><span data-l="en">EN</span></button>`;
+  const btns = `<button class="hb" type="button" data-act="theme" aria-label="Alternar tema claro e escuro">${sun}${moon}</button><button class="hb nb" type="button" data-act="net" aria-pressed="true" aria-label="Fundo animado" title="Fundo animado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Z"/></svg></button><button class="lg" type="button" data-act="lang" aria-label="Switch to English"><span data-l="pt" class="on">PT</span><span data-l="en">EN</span></button>`;
   document
     .querySelector('#hdr .hbar .cta')
     .insertAdjacentHTML('beforebegin', `<div class="tools-h">${btns}</div>`);
@@ -142,6 +142,13 @@
       } catch (e) {}
       paintTheme();
     } else if (b.dataset.act === 'lang') setLang(LANG === 'en' ? 'pt' : 'en', true);
+    else if (b.dataset.act === 'net') {
+      const v = b.getAttribute('aria-pressed') !== 'true';
+      try {
+        localStorage.setItem('vel-net', v ? '1' : '0');
+      } catch (e) {}
+      document.dispatchEvent(new CustomEvent('netchange', { detail: v }));
+    }
   });
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', paintTheme);
   paintTheme();

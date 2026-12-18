@@ -622,6 +622,37 @@ dialog {
   background: var(--sx-card);
   color: var(--sx-ink);
 }
+.dact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.dbtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font:
+    600 14px Inter,
+    sans-serif;
+  text-decoration: none;
+  color: var(--sx-ink);
+  border: 1px solid var(--sx-line, #0003);
+}
+.dbtn:hover,
+.dbtn:focus-visible {
+  background: #2f6bff1a;
+}
+.dbtn.p {
+  background: #2f6bff;
+  border-color: #2f6bff;
+  color: #fff;
+}
+.dbtn.p:hover {
+  background: #4a80ff;
+}
 dialog::backdrop {
   background: rgba(3, 19, 25, 0.75);
 }
