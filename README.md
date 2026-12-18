@@ -21,7 +21,8 @@ js/                        scripts, um arquivo por seção
   certificados.js busca-certificados.js estudos-de-caso.js
   paginas/                 scripts das páginas internas
 img/                       imagens (logo do LinkedIn)
-ferramentas/               11 páginas interativas (Excel, Power BI, Python, ...)
+certificados/               PDFs dos certificados (abertos pelo botão "Ver certificado" de cada cartão)
+ferramentas/               15 páginas interativas (Excel, Power BI, Python, VS Code, Gemini, ...)
 projetos/                  7 estudos de caso (dados simulados)
 ```
 
